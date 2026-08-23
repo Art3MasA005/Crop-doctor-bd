@@ -78,3 +78,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# ==============================================================================
+# Internal working notes -- kept on disk, never published.
+# Without these two rules `git add -A` silently re-adds them after every
+# removal, which is what put them back on the remote once already.
+# ==============================================================================
+CLAUDE.md
+claude instructions/
