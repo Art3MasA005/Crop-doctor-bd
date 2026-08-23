@@ -1,0 +1,41 @@
+# Data -- never commit datasets or caches
+data/raw/
+data/processed/
+*.cache*
+
+# Runs -- large binaries; publish only the final model via GitHub Releases
+runs/
+*.keras
+*.h5
+saved_model/
+
+# Keep exported TFLite bundled with the app
+!app/assets/models/*.tflite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Flutter
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+app/android/.gradle/
+app/android/local.properties
+app/**/GeneratedPluginRegistrant.*
+
+# Windows-side venv used for the CPU-only test runs
+.venv-win/
+
+# Smoke-test scratch output
+.smoke/

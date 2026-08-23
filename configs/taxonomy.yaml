@@ -1,0 +1,287 @@
+# ==============================================================================
+# Unified class taxonomy
+# ==============================================================================
+# Source datasets name their folders inconsistently:
+#   PlantVillage : "Tomato___Late_blight"
+#   PlantDoc     : "Tomato leaf late blight"
+#   RiceLeafBD   : "BacterialLeafBlight"
+#
+# Rather than guess, every source folder must be explicitly mapped here. Any
+# folder that is NOT matched is reported by `make scan` and skipped -- it is
+# never silently guessed into a class. Run the scan first, read the unmapped
+# report, and add aliases until the report is empty.
+#
+# Matching is case-insensitive and ignores spaces, underscores and hyphens.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Crops. Set enabled: false to drop a crop without touching any code.
+# ------------------------------------------------------------------------------
+crops:
+  rice:
+    enabled: true
+    bn_name: "ধান"
+  potato:
+    enabled: true
+    bn_name: "আলু"
+  tomato:
+    enabled: true
+    bn_name: "টমেটো"
+  corn:
+    enabled: true
+    bn_name: "ভুট্টা"
+  eggplant:
+    # v1.1 -- deliberately disabled, not forgotten.
+    # No public FIELD dataset exists for eggplant; the available Mendeley set is
+    # shot on black backgrounds, i.e. effectively lab data. Enable this only
+    # after collecting your own field photos, otherwise you reproduce exactly
+    # the lab-only mistake this project exists to criticise.
+    enabled: false
+    bn_name: "বেগুন"
+
+# ------------------------------------------------------------------------------
+# Classes. Key = canonical class name used everywhere downstream.
+# ------------------------------------------------------------------------------
+classes:
+
+  # ---------------- RICE ----------------
+  rice___healthy:
+    crop: rice
+    bn_name: "সুস্থ ধান পাতা"
+    aliases:
+      - "Healthy Rice Leaf"
+      - "Healthy Leaf"     # RiceLeafBD names it this way
+      - "healthy"
+      - "rice healthy"
+      - "Normal"
+
+  rice___bacterial_leaf_blight:
+    crop: rice
+    bn_name: "ব্যাকটেরিয়াল লিফ ব্লাইট"
+    aliases:
+      - "Bacterial Leaf Blight"
+      - "BacterialLeafBlight"
+      - "bacterial blight"
+      - "bacterialblight"
+      - "BLB"
+
+  rice___brown_spot:
+    crop: rice
+    bn_name: "বাদামি দাগ রোগ"
+    aliases:
+      - "Brown Spot"
+      - "BrownSpot"
+      - "brownspot"
+
+  rice___tungro:
+    crop: rice
+    bn_name: "টুংরো ভাইরাস"
+    aliases:
+      - "Tungro"
+      - "Rice Tungro"
+      - "RiceTurngo"      # sic -- Dhan-Shomadhan spells it this way
+      - "tungro virus"
+
+  # ---------------- POTATO ----------------
+  potato___healthy:
+    crop: potato
+    bn_name: "সুস্থ আলু পাতা"
+    aliases:
+      - "Potato___healthy"
+      - "Potato healthy leaf"
+      - "Potato leaf"
+
+  potato___early_blight:
+    crop: potato
+    bn_name: "আর্লি ব্লাইট"
+    aliases:
+      - "Potato___Early_blight"
+      - "Potato leaf early blight"
+
+  potato___late_blight:
+    crop: potato
+    bn_name: "লেট ব্লাইট"
+    aliases:
+      - "Potato___Late_blight"
+      - "Potato leaf late blight"
+
+  # ---------------- TOMATO ----------------
+  tomato___healthy:
+    crop: tomato
+    bn_name: "সুস্থ টমেটো পাতা"
+    aliases:
+      - "Tomato___healthy"
+      - "Tomato leaf"
+
+  tomato___early_blight:
+    crop: tomato
+    bn_name: "আর্লি ব্লাইট"
+    aliases:
+      - "Tomato___Early_blight"
+      - "Tomato Early blight leaf"
+
+  tomato___late_blight:
+    crop: tomato
+    bn_name: "লেট ব্লাইট"
+    aliases:
+      - "Tomato___Late_blight"
+      - "Tomato leaf late blight"
+
+  tomato___leaf_mold:
+    crop: tomato
+    bn_name: "লিফ মোল্ড"
+    aliases:
+      - "Tomato___Leaf_Mold"
+      - "Tomato mold leaf"
+
+  tomato___septoria_leaf_spot:
+    crop: tomato
+    bn_name: "সেপ্টোরিয়া দাগ"
+    aliases:
+      - "Tomato___Septoria_leaf_spot"
+      - "Tomato Septoria leaf spot"
+
+  tomato___yellow_leaf_curl_virus:
+    crop: tomato
+    bn_name: "ইয়েলো লিফ কার্ল ভাইরাস"
+    aliases:
+      - "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+      - "Tomato leaf yellow virus"
+
+  tomato___bacterial_spot:
+    crop: tomato
+    bn_name: "ব্যাকটেরিয়াল স্পট"
+    aliases:
+      - "Tomato___Bacterial_spot"
+      - "Tomato leaf bacterial spot"
+
+  # ---------------- CORN ----------------
+  corn___healthy:
+    crop: corn
+    bn_name: "সুস্থ ভুট্টা পাতা"
+    aliases:
+      - "Corn_(maize)___healthy"
+      - "Corn healthy"
+      - "Corn leaf"
+
+  corn___common_rust:
+    crop: corn
+    bn_name: "কমন রাস্ট"
+    aliases:
+      - "Corn_(maize)___Common_rust_"
+      - "Corn rust leaf"
+
+  corn___gray_leaf_spot:
+    crop: corn
+    bn_name: "গ্রে লিফ স্পট"
+    aliases:
+      - "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+      - "Corn Gray leaf spot"
+
+  corn___northern_leaf_blight:
+    crop: corn
+    bn_name: "নর্দার্ন লিফ ব্লাইট"
+    aliases:
+      - "Corn_(maize)___Northern_Leaf_Blight"
+      - "Corn leaf blight"
+
+  # ---------------- EGGPLANT (v1.1, disabled) ----------------
+  eggplant___healthy:
+    crop: eggplant
+    bn_name: "সুস্থ বেগুন পাতা"
+    aliases: ["Eggplant Healthy Leaf", "Eggplant_healthy"]
+
+  eggplant___leaf_spot:
+    crop: eggplant
+    bn_name: "পাতার দাগ"
+    aliases: ["Eggplant Leaf Spot", "Eggplant_leaf_spot"]
+
+  eggplant___wilt:
+    crop: eggplant
+    bn_name: "ঢলে পড়া রোগ"
+    aliases: ["Eggplant Wilt", "Eggplant_wilt"]
+
+  # ---------------- REJECTION CLASSES ----------------
+  # Two distinct failure modes, two distinct classes, two distinct UI states.
+  # Collapsing them into one would lose the difference between "point at a
+  # leaf" and "this crop is not supported yet" -- which are different problems
+  # with different user actions.
+
+  not_a_leaf:
+    crop: _none
+    bn_name: "এটি পাতা নয়"
+    aliases:
+      - "negatives"
+      - "not_a_leaf"
+      - "background"
+      - "Background_without_leaves"
+      - "coco"
+
+  other_plant:
+    # The failure mode that actually happens in the field. A farmer will not
+    # photograph their palm -- they will photograph a crop we did not train on
+    # (mango, gourd, jute). Without this class the model is forced to answer
+    # rice/potato/tomato/corn and will confidently give a wrong diagnosis.
+    crop: _none
+    bn_name: "এই ফসল এখনো শেখানো হয়নি"
+    aliases:
+      - "other_plant"
+      - "other_plants"
+      - "unsupported"
+      - "unknown_crop"
+
+# ------------------------------------------------------------------------------
+# Source datasets.
+#   root            : subfolder under paths.raw_dir
+#   background      : lab | field   -- drives the lab/field split
+#   crop_hint       : disambiguates single-crop datasets whose folders are named
+#                     just "Brown Spot" with no crop prefix
+#   restrict_to_crop: only accept classes belonging to this crop
+# ------------------------------------------------------------------------------
+sources:
+  plantvillage:
+    root: plantvillage
+    background: lab
+    url: https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset
+    notes: "Use the 'color' variant. Segmented/grayscale worsen the field gap."
+
+  plantdoc:
+    root: plantdoc
+    background: field
+    url: https://github.com/pratikkayal/PlantDoc-Dataset
+
+  riceleafbd:
+    root: riceleafbd
+    background: field
+    crop_hint: rice
+    restrict_to_crop: rice
+    url: https://data.mendeley.com/datasets/kx9rx8p2mz/1
+
+  dhan_shomadhan:
+    root: dhan_shomadhan
+    background: field
+    crop_hint: rice
+    restrict_to_crop: rice
+    enabled: false          # optional -- for the lab-vs-field ablation
+    url: https://data.mendeley.com/datasets/znsxdctwtt/1
+
+  negatives:
+    root: negatives
+    background: field
+    force_class: not_a_leaf
+    notes: >
+      PlantVillage's Background_without_leaves folder if present, otherwise an
+      Imagenette subset. Add your own phone photos (hands, soil, sky, walls)
+      when you can -- locally shot negatives match the target camera far better.
+
+  other_plants:
+    root: other_plants
+    background: lab
+    force_class: other_plant
+    notes: >
+      The PlantVillage crops we do NOT support (apple, grape, strawberry,
+      soybean, squash, blueberry, peach, cherry, orange, raspberry, pepper).
+      Costs nothing extra -- you already downloaded them. Lets the app say
+      "this crop is not supported yet" instead of forcing a wrong diagnosis.
+      NOTE: lab background only, so its real-world rejection rate is
+      unmeasured. State this in the model card.

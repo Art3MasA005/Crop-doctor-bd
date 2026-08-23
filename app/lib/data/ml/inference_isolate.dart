@@ -1,0 +1,174 @@
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
+import 'package:tflite_flutter/tflite_flutter.dart';
+
+/// Request sent to the inference isolate: raw encoded image bytes (JPEG/PNG).
+class _InferRequest {
+  const _InferRequest(this.replyTo, this.imageBytes);
+  final SendPort replyTo;
+  final Uint8List imageBytes;
+}
+
+class _IsolateInit {
+  const _IsolateInit(this.replyTo, this.modelBytes, this.inputSize);
+  final SendPort replyTo;
+  final Uint8List modelBytes;
+  final int inputSize;
+}
+
+/// Raw model output plus the time it took, before it is turned into a
+/// [Prediction] on the main isolate.
+class InferenceResult {
+  const InferenceResult(this.scores, this.latencyMs);
+  final List<double> scores;
+  final int latencyMs;
+}
+
+/// Runs TFLite off the main isolate.
+///
+/// A 7.5MB INT8 EfficientNetV2-B0 takes long enough that running it on the UI
+/// isolate drops frames on exactly the mid-range hardware this app targets.
+class InferenceIsolate {
+  InferenceIsolate._(this._sendPort, this._isolate);
+
+  final SendPort _sendPort;
+  final Isolate _isolate;
+
+  static Future<InferenceIsolate> spawn({
+    required String modelAsset,
+    required int inputSize,
+  }) async {
+    // The model is loaded here and shipped as bytes: an Isolate cannot reach
+    // the asset bundle, which lives on the platform thread.
+    final modelData = await rootBundle.load(modelAsset);
+    final modelBytes = modelData.buffer.asUint8List();
+
+    final ready = ReceivePort();
+    final isolate = await Isolate.spawn(
+      _entryPoint,
+      _IsolateInit(ready.sendPort, modelBytes, inputSize),
+    );
+    final sendPort = await ready.first as SendPort;
+    return InferenceIsolate._(sendPort, isolate);
+  }
+
+  Future<InferenceResult> run(Uint8List imageBytes) async {
+    final reply = ReceivePort();
+    _sendPort.send(_InferRequest(reply.sendPort, imageBytes));
+    final result = await reply.first;
+    reply.close();
+    if (result is Object && result is! InferenceResult) {
+      throw Exception('Inference failed: $result');
+    }
+    return result as InferenceResult;
+  }
+
+  void dispose() => _isolate.kill(priority: Isolate.immediate);
+
+  // ----------------------------------------------------------------------- //
+  static void _entryPoint(_IsolateInit init) {
+    final interpreter = Interpreter.fromBuffer(init.modelBytes);
+    final inbox = ReceivePort();
+    init.replyTo.send(inbox.sendPort);
+
+    final inputTensor = interpreter.getInputTensor(0);
+    final outputTensor = interpreter.getOutputTensor(0);
+    final numClasses = outputTensor.shape.last;
+    final isQuantised = inputTensor.type == TensorType.uint8;
+
+    inbox.listen((message) {
+      if (message is! _InferRequest) return;
+      final watch = Stopwatch()..start();
+      try {
+        final input = _preprocess(
+          message.imageBytes,
+          init.inputSize,
+          quantised: isQuantised,
+        );
+
+        final Object output = isQuantised
+            ? [List<int>.filled(numClasses, 0)]
+            : [List<double>.filled(numClasses, 0)];
+        interpreter.run(input, output);
+
+        final raw = (output as List).first as List;
+        final scores = isQuantised
+            ? _dequantise(raw.cast<int>(), outputTensor)
+            : raw.cast<double>();
+
+        watch.stop();
+        message.replyTo
+            .send(InferenceResult(scores, watch.elapsedMilliseconds));
+      } catch (e) {
+        message.replyTo.send('$e');
+      }
+    });
+  }
+
+  /// Decode and resize only.
+  ///
+  /// **The pixel values are NOT normalised, and must never be.** The Keras
+  /// model was built with `include_preprocessing=True`, so rescaling and
+  /// normalisation are baked into the graph and the exported model expects raw
+  /// 0-255 input (see `assets/models/model_metadata.json`, which records
+  /// `"input_range": "[0, 255]"`). Dividing by 255 here would silently destroy
+  /// accuracy without throwing -- it is the single most likely integration bug
+  /// in this project.
+  static Object _preprocess(
+    Uint8List bytes,
+    int size, {
+    required bool quantised,
+  }) {
+    final decoded = img.decodeImage(bytes);
+    if (decoded == null) throw const FormatException('Undecodable image');
+    final resized = img.copyResize(
+      decoded,
+      width: size,
+      height: size,
+      interpolation: img.Interpolation.linear,
+    );
+
+    if (quantised) {
+      final buffer = List.generate(
+        1,
+        (_) => List.generate(
+          size,
+          (y) => List.generate(size, (x) {
+            final p = resized.getPixel(x, y);
+            return <int>[p.r.toInt(), p.g.toInt(), p.b.toInt()];
+          }),
+        ),
+      );
+      return buffer;
+    }
+
+    return List.generate(
+      1,
+      (_) => List.generate(
+        size,
+        (y) => List.generate(size, (x) {
+          final p = resized.getPixel(x, y);
+          // Cast to double, do NOT scale.
+          return <double>[
+            p.r.toDouble(),
+            p.g.toDouble(),
+            p.b.toDouble(),
+          ];
+        }),
+      ),
+    );
+  }
+
+  /// uint8 outputs carry a scale/zero-point; without applying them the
+  /// "probabilities" are 0-255 integers and every threshold comparison is
+  /// meaningless.
+  static List<double> _dequantise(List<int> raw, Tensor tensor) {
+    final params = tensor.params;
+    final scale = params.scale == 0 ? 1.0 / 255.0 : params.scale;
+    final zeroPoint = params.zeroPoint;
+    return raw.map((v) => (v - zeroPoint) * scale).toList();
+  }
+}

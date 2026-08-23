@@ -1,0 +1,12 @@
+# Core -- pinned to the last TF release with a stable Keras 3 + TFLite path.
+tensorflow==2.16.2
+numpy>=1.26,<2.0
+pandas>=2.1
+scikit-learn>=1.4
+Pillow>=10.2
+PyYAML>=6.0
+matplotlib>=3.8
+
+# Dev
+pytest>=8.0
+ruff>=0.4
