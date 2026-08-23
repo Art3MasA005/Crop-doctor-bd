@@ -1,0 +1,14 @@
+# Normalise line endings so a clone on Linux/CI behaves like one on Windows.
+* text=auto
+
+# gradlew is executed by /bin/sh. With CRLF it fails on Linux with a confusing
+# "bad interpreter" error, so it must stay LF regardless of platform.
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Binary -- never touch these.
+*.jar binary
+*.tflite binary
+*.png binary
+*.jpg binary
+*.keras binary

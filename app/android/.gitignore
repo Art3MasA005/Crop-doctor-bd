@@ -1,8 +1,8 @@
-gradle-wrapper.jar
+# The Gradle wrapper is deliberately NOT ignored, unlike Flutter's default
+# template. It pins the build to one Gradle version, and without it a fresh
+# clone cannot run ./gradlew -- CI would fail on checkout.
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/
