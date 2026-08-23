@@ -1,41 +1,80 @@
+# ==============================================================================
 # Data -- never commit datasets or caches
+# ==============================================================================
 data/raw/
 data/processed/
 *.cache*
 
-# Runs -- large binaries; publish only the final model via GitHub Releases
+# ==============================================================================
+# Training runs -- large binaries. The final model ships via GitHub Releases,
+# not in git history.
+# ==============================================================================
 runs/
 *.keras
 *.h5
+*.ckpt
+*.pb
 saved_model/
+saved_model_fp32/
 
-# Keep exported TFLite bundled with the app
+# ...except the one TFLite file the app is built against. Without it the app
+# does not compile, so it belongs in the repo despite the rule above.
 !app/assets/models/*.tflite
 
+# ==============================================================================
+# Secrets -- an accidental commit here cannot be undone by deleting the file,
+# because git keeps the history.
+# ==============================================================================
+*.keystore
+*.jks
+key.properties
+*.pem
+*.p12
+.env
+.env.*
+kaggle.json
+secrets.yaml
+
+# ==============================================================================
 # Python
+# ==============================================================================
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.venv-win/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
 
-# OS / editor
-.DS_Store
-.idea/
-.vscode/
+# End-to-end smoke test writes a throwaway run tree here.
+.smoke/
 
-# Flutter
+# ==============================================================================
+# Flutter / Android
+# ==============================================================================
 app/.dart_tool/
 app/build/
 app/.flutter-plugins*
 app/android/.gradle/
+app/android/.kotlin/
 app/android/local.properties
 app/**/GeneratedPluginRegistrant.*
+app/**/*.iml
 
-# Windows-side venv used for the CPU-only test runs
-.venv-win/
+# Build outputs, in case one is ever copied out of app/build/ by hand.
+*.apk
+*.aab
 
-# Smoke-test scratch output
-.smoke/
+# NOTE: the Gradle wrapper (gradlew, gradlew.bat, gradle-wrapper.jar) is
+# deliberately NOT ignored -- see app/android/.gitignore. Flutter's template
+# excludes it, which leaves a fresh clone unable to build.
+
+# ==============================================================================
+# OS / editor
+# ==============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
