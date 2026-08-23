@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'providers.dart';
 import 'result_screen.dart';
@@ -50,14 +51,42 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
   Future<void> _capture() async {
     final controller = _controller;
     if (controller == null || _busy) return;
+    final shot = await _guarded(() => controller.takePicture());
+    if (shot != null) await _classifyAndShow(shot.path);
+  }
+
+  /// Gallery import. Also the practical way to test the model against a known
+  /// image: a screenshot of a dataset photo goes through the identical code
+  /// path as a capture, so a disagreement points at the model rather than at
+  /// the camera.
+  Future<void> _pickFromGallery() async {
+    if (_busy) return;
+    final picked = await _guarded(
+      () => ImagePicker().pickImage(source: ImageSource.gallery),
+    );
+    if (picked != null) await _classifyAndShow(picked.path);
+  }
+
+  Future<T?> _guarded<T>(Future<T?> Function() action) async {
     setState(() => _busy = true);
     try {
-      final shot = await controller.takePicture();
-      final bytes = await File(shot.path).readAsBytes();
+      return await action();
+    } catch (e) {
+      if (mounted) setState(() => _error = '$e');
+      return null;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _classifyAndShow(String path) async {
+    setState(() => _busy = true);
+    try {
+      final bytes = await File(path).readAsBytes();
       await ref.read(predictionProvider.notifier).classify(bytes);
       if (!mounted) return;
       await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => ResultScreen(imagePath: shot.path)),
+        MaterialPageRoute(builder: (_) => ResultScreen(imagePath: path)),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -99,8 +128,24 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(
                 vertical: AppSpace.screenPadding,
+                horizontal: AppSpace.screenPadding,
               ),
-              child: _ShutterButton(busy: _busy, onTap: _capture),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: _GalleryButton(
+                        busy: _busy,
+                        onTap: _pickFromGallery,
+                      ),
+                    ),
+                  ),
+                  _ShutterButton(busy: _busy, onTap: _capture),
+                  // Balances the row so the shutter stays centred.
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
             ),
           ],
         ),
@@ -176,6 +221,41 @@ class _ShutterButton extends StatelessWidget {
                   ),
                 )
               : null,
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryButton extends StatelessWidget {
+  const _GalleryButton({required this.busy, required this.onTap});
+
+  final bool busy;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'গ্যালারি থেকে ছবি বাছুন',
+      child: InkWell(
+        onTap: busy ? null : onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          // 56dp, matching the minimum touch target for wet fingers.
+          width: AppSpace.touchTarget,
+          height: AppSpace.touchTarget,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.surface.withAlpha(150)),
+          ),
+          child: Icon(
+            Icons.photo_library_outlined,
+            color: busy
+                ? AppColors.surface.withAlpha(90)
+                : AppColors.surface,
+            size: 26,
+          ),
         ),
       ),
     );
