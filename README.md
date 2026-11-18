@@ -63,7 +63,7 @@ make setup && source .venv/bin/activate
 # Verify the whole pipeline on synthetic data first (~5 min, no downloads)
 python tests/smoke_test.py
 
-# Then get the real data — see docs/DATASETS.md
+# Then get the real data (four public datasets, laid out under data/raw/)
 make scan       # check folder→class mapping, fix any unmapped folders
 make all        # prepare → train → evaluate → export
 ```
@@ -77,7 +77,7 @@ nothing downstream will catch it.
 ## Pipeline
 
 ```
-data/raw/                    four sources, see docs/DATASETS.md
+data/raw/                    four public sources
     │
     ├─ scan          folder → canonical class (never guessed silently)
     ├─ dedupe        drop pre-augmented copies; group near-duplicates by dHash
@@ -155,9 +155,7 @@ src/
     export/              TFLite variants, benchmark harness
 scripts/                 prepare_data · train · evaluate · export_tflite · predict
 tests/                   21 unit tests + end-to-end smoke test
-docs/                    PRD.md · DATASETS.md · MODEL_CARD.md
-CLAUDE.md                working instructions for Claude Code
-TASKS.md                 sequenced backlog
+docs/                    MODEL_CARD.md
 ```
 
 Every experiment writes to `runs/<name>/` with a config fingerprint, so results
@@ -217,14 +215,8 @@ BRRI.
 
 | File | Purpose |
 |---|---|
-| `docs/PRD.md` | Product scope, users, requirements, milestones |
-| `docs/DESIGN.md` | UI specification: tokens, screens, states, motion |
-| `docs/DATASETS.md` | Where the data comes from and how to lay it out |
 | `docs/MODEL_CARD.md` | Metrics, limitations, intended use |
-| `CLAUDE.md` | Working instructions and invariants for Claude Code |
-| `TASKS.md` | Ordered backlog |
 
 ## License
 
-MIT for the code. Source datasets carry their own licenses — see
-`docs/DATASETS.md`.
+MIT for the code. Source datasets carry their own licenses.
