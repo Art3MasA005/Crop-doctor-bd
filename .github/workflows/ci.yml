@@ -20,7 +20,9 @@ jobs:
       - run: make test
 
   flutter:
-    runs-on: ubuntu-latest
+    # Goldens are rendered on Windows; on Ubuntu font rasterisation differs by
+    # ~1% of pixels and every golden test fails without a real regression.
+    runs-on: windows-latest
     defaults:
       run:
         working-directory: app
