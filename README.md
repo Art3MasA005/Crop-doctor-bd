@@ -74,11 +74,11 @@ behaviour, not a failure.
 
 | Variant | Size | Latency | Field accuracy |
 |---------|------|---------|----------------|
-| float32 | 24.75 MB | 19.4 ms | 0.8276 |
-| float16 | 12.45 MB | 19.0 ms | 0.8276 |
-| **int8** (bundled) | **7.47 MB** | 25.8 ms | 0.8192 |
+| float32 | 24.75 MB | 20.3 ms | 0.8293 |
+| float16 | 12.45 MB | 18.7 ms | 0.8267 |
+| **int8** (bundled) | **7.47 MB** | 26.9 ms | 0.8251 |
 
-INT8 costs 0.84 pp of accuracy. Latency is **desktop CPU**, where XNNPACK's
+INT8 costs 0.42 pp of test_field accuracy. Latency is **desktop CPU**, where XNNPACK's
 float path is well optimised — on ARM the ordering reverses, and real
 on-device numbers are still to be measured. Generated automatically into
 `runs/<experiment>/export/benchmark.md`.

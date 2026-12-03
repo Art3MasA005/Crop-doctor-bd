@@ -55,8 +55,12 @@ class TFLiteRunner:
         if self.input_detail["dtype"] == np.uint8:
             scale, zero_point = self.input_detail["quantization"]
             if scale == 0:
-                return np.clip(batch, 0, 255).astype(np.uint8)
-            return np.clip(batch / scale + zero_point, 0, 255).astype(np.uint8)
+                return np.clip(np.round(batch), 0, 255).astype(np.uint8)
+            # Round, never truncate. The INT8 input scale is 1.0000005, so a
+            # pixel of 200 divides to 199.9999; astype() alone floors that to
+            # 199 and every image arrives one level darker than in training.
+            return np.clip(np.round(batch / scale + zero_point),
+                           0, 255).astype(np.uint8)
         return batch.astype(np.float32)
 
     def _dequantize(self, raw: np.ndarray) -> np.ndarray:
@@ -116,6 +120,9 @@ def _load_images(manifest: pd.DataFrame, split: str, image_size: int,
         raw = tf.io.read_file(row.path)
         img = tf.io.decode_image(raw, channels=3, expand_animations=False)
         img = tf.image.resize(img, [image_size, image_size], antialias=True)
+        # Same uint8 pixels as the training pipeline's _decode, so every
+        # variant is scored on exactly the input the Keras evaluation saw.
+        img = tf.cast(img, tf.uint8)
         yield img.numpy().astype(np.float32), int(row.class_index)
 
 

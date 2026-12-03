@@ -56,7 +56,9 @@ def main() -> int:
     raw = tf.io.read_file(args.image)
     img = tf.io.decode_image(raw, channels=3, expand_animations=False)
     img = tf.image.resize(img, [runner.image_size, runner.image_size],
-                          antialias=True).numpy().astype(np.float32)
+                          antialias=True)
+    # uint8 first, as in training: the model never saw fractional pixels.
+    img = tf.cast(img, tf.uint8).numpy().astype(np.float32)
 
     probs = runner.predict(img)
     order = np.argsort(probs)[::-1][:args.topk]

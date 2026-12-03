@@ -15,7 +15,7 @@
 | Input | 224×224×3, raw 0–255 (normalisation is inside the graph) |
 | Deployment | TFLite INT8, fully on-device, no network required |
 | Model size | 7.47 MB (INT8, as bundled in the app) |
-| On-device latency | Not yet measured on a phone (desktop CPU: 25.8 ms, see Quantization) |
+| On-device latency | Not yet measured on a phone (desktop CPU: 26.9 ms, see Quantization) |
 
 ## Intended use
 
@@ -87,6 +87,10 @@ At a confidence threshold of 0.60:
 | test_lab | 18.0% | 0.9895 |
 | **test_field** | **25.9%** | **0.9478** |
 
+These are the Keras model's figures. The INT8 model the app ships is less
+confident: on test_field it abstains on **31.4%** and is 0.9657 accurate on
+the rest. That is what a user of the app sees.
+
 The most dangerous error is an input that should be rejected getting a disease
 label. Before any threshold, that happened to 1 of 120 `other_plant` images
 (test_lab) and 3 of 360 `not_a_leaf` images (test_field).
@@ -95,15 +99,20 @@ label. Before any threshold, that happened to 1 of 120 `other_plant` images
 
 | Variant | Size | Latency | Field accuracy |
 |---------|------|---------|----------------|
-| float32 | 24.75 MB | 19.4 ms | 0.8276 |
-| float16 | 12.45 MB | 19.0 ms | 0.8276 |
-| **int8** (bundled) | **7.47 MB** | 25.8 ms | 0.8192 |
+| float32 | 24.75 MB | 20.3 ms | 0.8293 |
+| float16 | 12.45 MB | 18.7 ms | 0.8267 |
+| **int8** (bundled) | **7.47 MB** | 26.9 ms | 0.8251 |
 
-INT8 costs 0.84 pp of test_field accuracy (limit: 2 pp). Latency is the mean
-over desktop CPU, 4 threads; on ARM the float/int8 ordering is expected to
-reverse, and **on-device latency is not yet measured**. The float32 TFLite
-model scores 0.8276 on test_field against 0.8267 for the Keras model; the
-difference comes from mixed precision in Keras.
+INT8 costs 0.42 pp of test_field accuracy against float32 (limit: 2 pp).
+Latency is the mean over desktop CPU, 4 threads; on ARM the float/int8
+ordering is expected to reverse, and **on-device latency is not yet
+measured**. Every variant is scored on the same uint8 pixels as the Keras
+evaluation; the float16 TFLite model matches the Keras model's 0.8267
+exactly.
+
+An earlier version of this table reported INT8 at 0.8192. The benchmark
+harness truncated after dividing by the INT8 input scale (1.0000005), which
+fed integer-valued pixels one level too dark; it now rounds.
 
 ## Limitations
 
