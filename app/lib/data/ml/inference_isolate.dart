@@ -89,10 +89,16 @@ class InferenceIsolate {
     final inbox = ReceivePort();
     init.replyTo.send(inbox.sendPort);
 
-    final inputTensor = interpreter.getInputTensor(0);
+    // Read everything needed from the tensors now, as plain values, and keep
+    // no Tensor across calls. A Tensor wraps a native pointer that
+    // `interpreter.run` invalidates: measured on the emulator, the output's
+    // `params.scale` read through a handle fetched before the first run came
+    // back as -1.7e38, 0.0 or NaN from the second scan on, so every
+    // confidence after the first was garbage.
+    final isQuantised = interpreter.getInputTensor(0).type == TensorType.uint8;
     final outputTensor = interpreter.getOutputTensor(0);
     final numClasses = outputTensor.shape.last;
-    final isQuantised = inputTensor.type == TensorType.uint8;
+    final quantisation = OutputQuantisation.of(outputTensor.params);
 
     inbox.listen((message) {
       if (message is! _InferRequest) return;
@@ -104,7 +110,7 @@ class InferenceIsolate {
         interpreter.run(input, output);
 
         final raw = (output as List).first as List;
-        final scores = isQuantised ? _dequantise(raw.cast<int>(), outputTensor) : raw.cast<double>();
+        final scores = isQuantised ? quantisation.dequantise(raw.cast<int>()) : raw.cast<double>();
 
         watch.stop();
         message.replyTo.send(InferenceResult(scores, watch.elapsedMilliseconds));
@@ -169,14 +175,21 @@ class InferenceIsolate {
       ),
     );
   }
+}
 
-  /// uint8 outputs carry a scale/zero-point; without applying them the
-  /// "probabilities" are 0-255 integers and every threshold comparison is
-  /// meaningless.
-  static List<double> _dequantise(List<int> raw, Tensor tensor) {
-    final params = tensor.params;
-    final scale = params.scale == 0 ? 1.0 / 255.0 : params.scale;
-    final zeroPoint = params.zeroPoint;
-    return raw.map((v) => (v - zeroPoint) * scale).toList();
-  }
+/// The output's scale and zero-point, copied out of the tensor once.
+///
+/// uint8 outputs carry a scale/zero-point; without applying them the
+/// "probabilities" are 0-255 integers and every threshold comparison is
+/// meaningless.
+class OutputQuantisation {
+  const OutputQuantisation(this.scale, this.zeroPoint);
+
+  factory OutputQuantisation.of(QuantizationParams params) =>
+      OutputQuantisation(params.scale == 0 ? 1.0 / 255.0 : params.scale, params.zeroPoint);
+
+  final double scale;
+  final int zeroPoint;
+
+  List<double> dequantise(List<int> raw) => [for (final v in raw) (v - zeroPoint) * scale];
 }

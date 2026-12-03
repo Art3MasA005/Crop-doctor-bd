@@ -2,10 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart';
 
 import 'app/crop_doctor_app.dart';
 import 'data/datasources/account_store.dart';
+import 'data/local/prefs_scan_import.dart';
+import 'data/local/scan_history_dao.dart';
 import 'data/ml/model_repository.dart';
 import 'data/repositories/asset_model_report_repository.dart';
 import 'data/repositories/local_auth_repository.dart';
@@ -32,6 +36,8 @@ Future<void> main() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   await initializeDateFormatting();
   final prefs = await SharedPreferences.getInstance();
+  final scanDao = await ScanHistoryDao.open(p.join(await getDatabasesPath(), 'crop_doctor.db'));
+  await importPrefsScans(prefs, scanDao);
 
   runApp(
     ProviderScope(
@@ -43,7 +49,7 @@ Future<void> main() async {
         authRepositoryProvider.overrideWithValue(LocalAuthRepository(AccountStore(prefs), const PasswordHasher())),
         settingsRepositoryProvider.overrideWithValue(PrefsSettingsRepository(prefs)),
         scanHistoryRepositoryProvider.overrideWithValue(
-          LocalScanHistoryRepository(prefs, seed: _seedSampleScans ? sampleScans() : const []),
+          LocalScanHistoryRepository(scanDao, seed: _seedSampleScans ? sampleScans() : const []),
         ),
         photoStoreProvider.overrideWithValue(const FilePhotoStore()),
         profilePhotoStoreProvider.overrideWithValue(const FileProfilePhotoStore()),
