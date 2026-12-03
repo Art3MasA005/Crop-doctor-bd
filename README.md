@@ -1,10 +1,11 @@
 # Crop Disease Detector
 
 On-device plant disease classification for Bangladeshi crops. Rice, potato,
-tomato and corn — 18 classes, fully offline, no network required at inference.
+tomato and corn — 20 classes, fully offline, no network required at inference.
 
-> **Status:** ML pipeline complete and verified end-to-end. Flutter app in
-> progress. Numbers below are placeholders until the first full training run.
+> **Status:** ML pipeline complete, trained and evaluated. Flutter app runs
+> end-to-end on a device (camera or gallery -> diagnosis); treatment content
+> is not written yet.
 
 ---
 
@@ -33,31 +34,61 @@ reported only to quantify the gap.
 
 ## Results
 
-*(Populated after your first run — see `runs/<experiment>/evaluation/report.json`)*
+EfficientNetV2-B0, 20 classes, single run (`runs/effv2b0_fieldbalanced`).
 
 | Split | Accuracy | Macro-F1 | n |
 |-------|----------|----------|---|
-| test_lab | `<0.xxxx>` | `<0.xxxx>` | `<n>` |
-| **test_field** | **`<0.xxxx>`** | `<0.xxxx>` | `<n>` |
+| test_lab | 0.9393 | 0.8750 | 1,515 |
+| **test_field** | **0.8267** | 0.5649 | 1,189 |
 
-**Lab → field gap: `<0.xxxx>`**
+**Lab → field gap: 0.1125**
+
+### The aggregate hides the thing that matters
+
+0.8267 is not a useful number on its own, and this repo would be guilty of its
+own criticism if it stopped there. Two thirds of the field test set is rice and
+the rejection classes, both of which are easy:
+
+| Crop | n | Field accuracy | Field training data |
+|---|---|---|---|
+| not_a_leaf (`other_plant` has no field images) | 360 | 0.9917 | — |
+| rice | 452 | **0.9403** | RiceLeafBD, real Bangladeshi fields |
+| corn | 110 | 0.6818 | PlantDoc only |
+| potato | 62 | 0.5323 | PlantDoc only |
+| tomato | 205 | **0.4537** | PlantDoc only |
+
+Rice is the only crop with native field training data, and it is the only crop
+that works well. The three trained mostly on PlantVillage lab images score
+0.5332 combined. **That contrast — same model, same test set, same day — is the
+actual result of this project.** Rice is deployable; tomato is not.
+
+### Abstention
+
+On test_field, at the 0.60 threshold, the model answers on 74.1% of images and
+is right 94.8% of the time on those. 357 of the 360 `not_a_leaf` images were
+rejected (recall 0.9917); the other 3 were given a disease label, counted
+before the threshold is applied. Refusing to answer is the intended
+behaviour, not a failure.
 
 ### Quantization
 
 | Variant | Size | Latency | Field accuracy |
 |---------|------|---------|----------------|
-| float32 | `<x.x>` MB | `<xx>` ms | `<0.xxxx>` |
-| float16 | `<x.x>` MB | `<xx>` ms | `<0.xxxx>` |
-| int8 | `<x.x>` MB | `<xx>` ms | `<0.xxxx>` |
+| float32 | 24.75 MB | 19.4 ms | 0.8276 |
+| float16 | 12.45 MB | 19.0 ms | 0.8276 |
+| **int8** (bundled) | **7.47 MB** | 25.8 ms | 0.8192 |
 
-Generated automatically into `runs/<experiment>/export/benchmark.md`.
+INT8 costs 0.84 pp of accuracy. Latency is **desktop CPU**, where XNNPACK's
+float path is well optimised — on ARM the ordering reverses, and real
+on-device numbers are still to be measured. Generated automatically into
+`runs/<experiment>/export/benchmark.md`.
 
 ---
 
 ## Quick start
 
 ```bash
-git clone <your-repo-url> && cd crop-disease-detector
+git clone https://github.com/Art3MasA005/crop-doctor-bd.git && cd crop-doctor-bd
 make setup && source .venv/bin/activate
 
 # Verify the whole pipeline on synthetic data first (~5 min, no downloads)
@@ -89,7 +120,7 @@ data/raw/                    four public sources
 manifest.csv                 single source of truth; no images copied
     │
     ├─ stage 1       backbone frozen, head @ 1e-3
-    └─ stage 2       top 40 layers unfrozen @ 1e-5, BN frozen, cosine decay
+    └─ stage 2       top 60 layers unfrozen @ 5e-5, BN frozen, cosine decay
     │
     ▼
 model.keras + saved_model/
@@ -121,7 +152,7 @@ fiction.
 
 **Augmentation targets the actual shift.** The lab→field gap is not geometric —
 it is lighting, compression, blur and occlusion. So the pipeline includes
-directional motion blur, soft linear shadows, JPEG quality 45–100, and random
+directional motion blur, soft linear shadows, JPEG quality 30–100, and random
 erasing, applied in the order a real camera would.
 
 **BatchNorm stays frozen in stage 2.** Fine-tuning BN statistics on a small,
@@ -145,7 +176,7 @@ input path work with no extra code.
 ```
 configs/
     config.yaml          every knob; nothing hardcoded in src/
-    taxonomy.yaml        18 classes + folder alias table
+    taxonomy.yaml        18 crop classes + 2 rejection classes + alias table
 src/
     config.py            typed dataclass loader; unknown keys fail loudly
     data/                matcher, scan, dedupe, split, augment, pipeline
@@ -154,8 +185,13 @@ src/
     evaluation/          lab/field metrics, Grad-CAM
     export/              TFLite variants, benchmark harness
 scripts/                 prepare_data · train · evaluate · export_tflite · predict
-tests/                   21 unit tests + end-to-end smoke test
-docs/                    MODEL_CARD.md
+tests/                   30 unit tests + end-to-end smoke test
+app/                     Flutter Android app
+    lib/data/ml/         model loader + isolate inference
+    lib/domain/          Certainty, Prediction
+    lib/presentation/    camera · result · uncertain · theme · widgets
+    assets/models/       bundled INT8 model + labels
+docs/                    MODEL_CARD.md · ARCHITECTURE.md
 ```
 
 Every experiment writes to `runs/<name>/` with a config fingerprint, so results
@@ -168,7 +204,7 @@ trace back to the exact settings that produced them.
 Developed on a Ryzen 7 5700X / RTX 3060 12GB / 16GB DDR4. Mixed precision is on
 by default (Ampere tensor cores, ~1.7× speedup) and the decoded dataset is
 cached to SSD as uint8, so epoch 2 onward never touches a JPEG decoder. A full
-run is roughly 2–4 hours.
+run took ~30 minutes (12 + 38 epochs) on this hardware.
 
 Lower `data.batch_size` if you have less VRAM; set `hardware.mixed_precision:
 false` on pre-Turing cards.
@@ -178,7 +214,7 @@ false` on pre-Turing cards.
 ## Testing
 
 ```bash
-make test                    # 21 unit tests
+make test                    # 30 unit tests
 python tests/smoke_test.py   # full pipeline on synthetic data
 ```
 
@@ -207,7 +243,9 @@ BRRI.
 - [x] Two-stage training, lab/field monitoring
 - [x] Grad-CAM explainability
 - [x] TFLite float32/float16/int8 + benchmark
-- [ ] Flutter app — camera, isolate inference, Bangla treatment advice, history
+- [x] Flutter app — camera + gallery, isolate inference, abstention UI
+- [ ] Bangla treatment content, sourced from BRRI/DAE publications
+- [ ] History, on-device Grad-CAM, settings
 - [ ] v1.1: eggplant, with self-collected field validation set
 - [ ] Optional FastAPI "second opinion" endpoint for when connectivity exists
 
@@ -216,6 +254,7 @@ BRRI.
 | File | Purpose |
 |---|---|
 | `docs/MODEL_CARD.md` | Metrics, limitations, intended use |
+| `docs/ARCHITECTURE.md` | Pipeline, app layers and one scan end to end |
 
 ## License
 

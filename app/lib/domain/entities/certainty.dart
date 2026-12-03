@@ -7,24 +7,19 @@
 /// Settings -> Model info, under an "advanced" heading.
 enum Certainty {
   /// < 0.60. Routes to the Uncertain screen; no diagnosis is shown at all.
-  notSure(segments: 1, bn: 'অনিশ্চিত', en: 'Not sure'),
+  notSure(segments: 1),
 
   /// 0.60-0.85. Diagnosis shown, "consult an officer" prompt made prominent.
-  likely(segments: 2, bn: 'সম্ভাব্য', en: 'Likely'),
+  likely(segments: 2),
 
   /// > 0.85. Diagnosis shown normally.
-  fairlySure(segments: 3, bn: 'অনেকটা নিশ্চিত', en: 'Fairly sure');
+  fairlySure(segments: 3);
 
-  const Certainty({
-    required this.segments,
-    required this.bn,
-    required this.en,
-  });
+  const Certainty({required this.segments});
 
-  /// Filled segments of the three-segment band.
+  /// Filled segments of the three-segment band. The words for each level live
+  /// in the ARB files, never here: the domain layer carries no display text.
   final int segments;
-  final String bn;
-  final String en;
 
   /// Thresholds are the model's, not the designer's: 0.60 is
   /// `evaluation.confidence_threshold` in configs/config.yaml, and is the point

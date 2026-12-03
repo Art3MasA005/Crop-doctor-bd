@@ -1,7 +1,8 @@
 # Model Card — Crop Disease Detector
 
-> Fill the `<>` placeholders after your first full run. Numbers come from
-> `runs/<experiment>/evaluation/report.json` and `export/benchmark.md`.
+> Numbers come from a single run, `runs/effv2b0_fieldbalanced`:
+> `evaluation/report.json`, `evaluation/per_crop_*.csv`, `export/benchmark.md`
+> and `data/processed/manifest.csv`. Every accuracy figure names its split.
 
 ## Overview
 
@@ -10,11 +11,11 @@
 | Task | Multi-class leaf disease classification |
 | Crops | Rice, potato, tomato, corn |
 | Classes | 20 (18 crop/disease + `not_a_leaf` + `other_plant`) |
-| Architecture | MobileNetV3-Small, ImageNet-pretrained |
+| Architecture | EfficientNetV2-B0, ImageNet-pretrained |
 | Input | 224×224×3, raw 0–255 (normalisation is inside the graph) |
 | Deployment | TFLite INT8, fully on-device, no network required |
-| Model size | `<x.x>` MB |
-| On-device latency | `<xx>` ms (`<device>`) |
+| Model size | 7.47 MB (INT8, as bundled in the app) |
+| On-device latency | Not yet measured on a phone (desktop CPU: 25.8 ms, see Quantization) |
 
 ## Intended use
 
@@ -29,11 +30,15 @@ extension officer or the Bangladesh Rice Research Institute (BRRI).
 
 | Source | Role | Background | Images used |
 |--------|------|-----------|-------------|
-| PlantVillage | lab bulk | lab | `<n>` |
-| PlantDoc | field realism | field | `<n>` |
-| RiceLeafBD | rice, Bangladesh | field | `<n>` |
-| Unused PlantVillage crops | `other_plant` | lab | `<n>` |
-| Background / Imagenette | `not_a_leaf` | mixed | `<n>` |
+| PlantVillage | lab bulk | lab | 13,956 |
+| PlantDoc | field realism (corn, potato, tomato) | field | 1,254 |
+| RiceLeafBD | rice, Bangladesh | field | 1,516 |
+| Unused PlantVillage crops | `other_plant` | lab | 1,197 |
+| Background / Imagenette | `not_a_leaf` | mixed | 1,200 |
+
+19,123 images after deduplication and capping, split 14,506 train · 1,913 val
+· 1,515 test_lab · 1,189 test_field. Rice has no lab images at all, and
+`other_plant` has no field images, so neither appears in both test splits.
 
 Lab images capped at 1,200 per class. Near-duplicates grouped by perceptual
 hash; splits made over groups so no duplicate spans the train/test boundary.
@@ -45,34 +50,60 @@ quantify the generalisation gap.
 
 | Split | Accuracy | Macro-F1 | n |
 |-------|----------|----------|---|
-| test_lab | `<0.xxxx>` | `<0.xxxx>` | `<n>` |
-| **test_field** | **`<0.xxxx>`** | `<0.xxxx>` | `<n>` |
+| test_lab | 0.9393 | 0.8750 | 1,515 |
+| **test_field** | **0.8267** | 0.5649 | 1,189 |
 
-**Lab → field gap: `<0.xxxx>`**
+**Lab → field gap: 0.1125**
 
-### Per-crop (field)
+Macro-F1 is scikit-learn's default: averaged over every class that appears in
+the split's labels *or* predictions. A prediction into a class absent from the
+split (for example `corn___healthy`, which has no field test images) adds a
+class with F1 = 0. Averaged only over classes present in the split, macro-F1
+is 0.9333 (test_lab, 15 classes) and 0.6646 (test_field, 17 classes). Both
+readings are reported so neither flatters the model.
 
-| Crop | Accuracy | n |
-|------|----------|---|
-| Rice | `<0.xxxx>` | `<n>` |
-| Potato | `<0.xxxx>` | `<n>` |
-| Tomato | `<0.xxxx>` | `<n>` |
-| Corn | `<0.xxxx>` | `<n>` |
-| not_a_leaf | `<0.xxxx>` | `<n>` |
-| other_plant | `<0.xxxx>` | `<n>` |
+### Per-crop
+
+| Crop | test_field accuracy | n | test_lab accuracy | n | Field training data |
+|------|---------------------|---|-------------------|---|---------------------|
+| Rice | **0.9403** | 452 | — | 0 | RiceLeafBD, Bangladeshi fields |
+| Corn | 0.6818 | 110 | 0.9505 | 384 | PlantDoc only |
+| Potato | 0.5323 | 62 | 0.9628 | 215 | PlantDoc only |
+| Tomato | **0.4537** | 205 | 0.9196 | 796 | PlantDoc only |
+| not_a_leaf (recall) | 0.9917 | 360 | — | 0 | — |
+| other_plant (recall) | — | 0 | 0.9917 | 120 | — |
+
+The aggregate test_field number is carried by rice and the rejection classes.
+Rice, the only crop with native field training data, is the only crop that
+holds up on field photos; corn, potato and tomato lose 27–47 points from
+test_lab to test_field.
 
 ### Selective prediction
 
-At a confidence threshold of 0.60 the app abstains on `<xx>`% of inputs and is
-`<0.xxxx>` accurate on the rest.
+At a confidence threshold of 0.60:
+
+| Split | Abstains | Accuracy on the rest |
+|-------|----------|----------------------|
+| test_lab | 18.0% | 0.9895 |
+| **test_field** | **25.9%** | **0.9478** |
+
+The most dangerous error is an input that should be rejected getting a disease
+label. Before any threshold, that happened to 1 of 120 `other_plant` images
+(test_lab) and 3 of 360 `not_a_leaf` images (test_field).
 
 ### Quantization
 
 | Variant | Size | Latency | Field accuracy |
 |---------|------|---------|----------------|
-| float32 | `<x.x>` MB | `<xx.x>` ms | `<0.xxxx>` |
-| float16 | `<x.x>` MB | `<xx.x>` ms | `<0.xxxx>` |
-| int8 | `<x.x>` MB | `<xx.x>` ms | `<0.xxxx>` |
+| float32 | 24.75 MB | 19.4 ms | 0.8276 |
+| float16 | 12.45 MB | 19.0 ms | 0.8276 |
+| **int8** (bundled) | **7.47 MB** | 25.8 ms | 0.8192 |
+
+INT8 costs 0.84 pp of test_field accuracy (limit: 2 pp). Latency is the mean
+over desktop CPU, 4 threads; on ARM the float/int8 ordering is expected to
+reverse, and **on-device latency is not yet measured**. The float32 TFLite
+model scores 0.8276 on test_field against 0.8267 for the Keras model; the
+difference comes from mixed precision in Keras.
 
 ## Limitations
 
@@ -108,5 +139,6 @@ whether the model looked at the lesion or at the background.
 make prepare && make train && make evaluate && make export
 ```
 
-Config fingerprint: `<xxxxxxxxxx>`
-Seed: 42 · TensorFlow `<version>` · Trained on RTX 3060 12GB
+Config fingerprint: `cf701139ce`
+Seed: 42 (non-deterministic GPU ops) · TensorFlow 2.16.2 · Trained on RTX 3060 12GB
+Stage 1: 10 epochs, frozen backbone · Stage 2: 38 epochs, fine-tuned

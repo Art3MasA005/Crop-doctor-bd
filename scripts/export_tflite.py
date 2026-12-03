@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import sys
 from pathlib import Path
@@ -97,6 +96,16 @@ def _bundle_for_app(cfg: Config, variants: dict, target: Path) -> None:
     metadata = cfg.run_dir / "export" / "model_metadata.json"
     if metadata.exists():
         shutil.copy2(metadata, target / "model_metadata.json")
+
+    from src.export.report import write_model_report  # noqa: PLC0415
+    variant = next(name for name, path in variants.items() if path == preferred)
+    written = write_model_report(
+        cfg.run_dir / "evaluation" / "report.json", target / "model_report.json",
+        experiment=cfg.project.experiment_name, variant=variant,
+        image_size=cfg.data.image_size)
+    if written is None:
+        log.warning("No evaluation report: the app will show every reliability "
+                    "figure as 'Not measured yet'. Run `make evaluate` first.")
 
     log.info("Bundled %s -> %s", preferred.name, target / "model.tflite")
     log.info("Add to pubspec.yaml:")

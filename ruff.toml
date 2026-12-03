@@ -1,0 +1,9 @@
+# Pin the rule set explicitly. requirements.txt allows any ruff >= 0.4, and
+# newer releases widened the default selection (pyupgrade, isort, RUF ...),
+# which made `make lint` fail on unchanged code depending on which ruff the
+# machine happened to install. These are the classic defaults the codebase was
+# written against; widen deliberately, in its own commit, if wanted.
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

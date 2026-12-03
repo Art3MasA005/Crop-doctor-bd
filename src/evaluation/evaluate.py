@@ -24,7 +24,6 @@ from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
-import tensorflow as tf
 from tensorflow import keras
 
 from src.config import Config

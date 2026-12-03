@@ -2,12 +2,7 @@ import 'certainty.dart';
 
 /// One class the model can emit, as listed in `assets/models/labels.json`.
 class DiseaseClass {
-  const DiseaseClass({
-    required this.index,
-    required this.name,
-    required this.crop,
-    required this.bnName,
-  });
+  const DiseaseClass({required this.index, required this.name, required this.crop, required this.bnName});
 
   final int index;
 
@@ -19,11 +14,11 @@ class DiseaseClass {
   final String bnName;
 
   factory DiseaseClass.fromJson(Map<String, dynamic> json) => DiseaseClass(
-        index: json['index'] as int,
-        name: json['name'] as String,
-        crop: json['crop'] as String,
-        bnName: json['bn_name'] as String,
-      );
+    index: json['index'] as int,
+    name: json['name'] as String,
+    crop: json['crop'] as String,
+    bnName: json['bn_name'] as String,
+  );
 
   /// The two rejection classes mean different things and must never be merged:
   /// `not_a_leaf` means "point at a leaf", `other_plant` means "this crop is
@@ -47,11 +42,7 @@ class ScoredClass {
 
 /// The result of one inference pass.
 class Prediction {
-  const Prediction({
-    required this.top,
-    required this.topThree,
-    required this.latencyMs,
-  });
+  const Prediction({required this.top, required this.topThree, required this.latencyMs});
 
   final ScoredClass top;
 
@@ -68,6 +59,5 @@ class Prediction {
 
   /// True when the app must not name a disease -- either the model is unsure,
   /// or it actively recognised something it cannot diagnose.
-  bool get shouldRouteToUncertain =>
-      certainty.suppressesDiagnosis || top.label.isRejection;
+  bool get shouldRouteToUncertain => certainty.suppressesDiagnosis || top.label.isRejection;
 }

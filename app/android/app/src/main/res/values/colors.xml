@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppColors.splashLaunch. The launch window shows this before Flutter
+         draws, and the Flutter splash starts on the same colour, so the app
+         opens straight into lime with no white step in between. -->
+    <color name="splash_launch">#D6F04A</color>
+    <!-- AppColors.splashBase: the window behind Flutter once it is running
+         (seen only at screen edges, e.g. while the keyboard resizes). -->
+    <color name="splash_base">#F7F8F4</color>
+    <!-- AppColors.lime: adaptive icon background. -->
+    <color name="ic_launcher_background">#D6F04A</color>
+</resources>

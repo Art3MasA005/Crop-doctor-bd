@@ -86,3 +86,13 @@ Thumbs.db
 # ==============================================================================
 CLAUDE.md
 claude instructions/
+# Planning and design documents stay private; the public repo publishes
+# only the model card and the architecture overview under docs/.
+TASKS.md
+docs/PRD.md
+docs/DESIGN.md
+docs/DATASETS.md
+docs/REDESIGN_SPEC.md
+docs/claude-design-handoff/
+docs/design/
+watch_train.ps1

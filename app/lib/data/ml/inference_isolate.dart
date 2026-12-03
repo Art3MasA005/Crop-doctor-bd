@@ -37,29 +37,38 @@ class InferenceIsolate {
   final SendPort _sendPort;
   final Isolate _isolate;
 
-  static Future<InferenceIsolate> spawn({
-    required String modelAsset,
-    required int inputSize,
-  }) async {
+  static Future<InferenceIsolate> spawn({required String modelAsset, required int inputSize}) async {
     // The model is loaded here and shipped as bytes: an Isolate cannot reach
     // the asset bundle, which lives on the platform thread.
     final modelData = await rootBundle.load(modelAsset);
     final modelBytes = modelData.buffer.asUint8List();
 
     final ready = ReceivePort();
-    final isolate = await Isolate.spawn(
-      _entryPoint,
-      _IsolateInit(ready.sendPort, modelBytes, inputSize),
-    );
-    final sendPort = await ready.first as SendPort;
-    return InferenceIsolate._(sendPort, isolate);
+    final isolate = await Isolate.spawn(_entryPoint, _IsolateInit(ready.sendPort, modelBytes, inputSize));
+    // The isolate answers with its inbox, or with the reason it could not
+    // load the model. Without that second case a broken model would leave
+    // this await hanging forever and the app could never say so.
+    final first = await ready.first;
+    if (first is! SendPort) {
+      isolate.kill(priority: Isolate.immediate);
+      throw StateError('Model could not load: $first');
+    }
+    return InferenceIsolate._(first, isolate);
   }
+
+  /// Far above a real inference (well under a second); only reached if the
+  /// isolate has died, so the caller fails instead of waiting forever.
+  static const _timeout = Duration(seconds: 30);
 
   Future<InferenceResult> run(Uint8List imageBytes) async {
     final reply = ReceivePort();
     _sendPort.send(_InferRequest(reply.sendPort, imageBytes));
-    final result = await reply.first;
-    reply.close();
+    final Object? result;
+    try {
+      result = await reply.first.timeout(_timeout);
+    } finally {
+      reply.close();
+    }
     if (result is Object && result is! InferenceResult) {
       throw Exception('Inference failed: $result');
     }
@@ -70,7 +79,13 @@ class InferenceIsolate {
 
   // ----------------------------------------------------------------------- //
   static void _entryPoint(_IsolateInit init) {
-    final interpreter = Interpreter.fromBuffer(init.modelBytes);
+    final Interpreter interpreter;
+    try {
+      interpreter = Interpreter.fromBuffer(init.modelBytes);
+    } catch (e) {
+      init.replyTo.send('$e');
+      return;
+    }
     final inbox = ReceivePort();
     init.replyTo.send(inbox.sendPort);
 
@@ -83,25 +98,16 @@ class InferenceIsolate {
       if (message is! _InferRequest) return;
       final watch = Stopwatch()..start();
       try {
-        final input = _preprocess(
-          message.imageBytes,
-          init.inputSize,
-          quantised: isQuantised,
-        );
+        final input = _preprocess(message.imageBytes, init.inputSize, quantised: isQuantised);
 
-        final Object output = isQuantised
-            ? [List<int>.filled(numClasses, 0)]
-            : [List<double>.filled(numClasses, 0)];
+        final Object output = isQuantised ? [List<int>.filled(numClasses, 0)] : [List<double>.filled(numClasses, 0)];
         interpreter.run(input, output);
 
         final raw = (output as List).first as List;
-        final scores = isQuantised
-            ? _dequantise(raw.cast<int>(), outputTensor)
-            : raw.cast<double>();
+        final scores = isQuantised ? _dequantise(raw.cast<int>(), outputTensor) : raw.cast<double>();
 
         watch.stop();
-        message.replyTo
-            .send(InferenceResult(scores, watch.elapsedMilliseconds));
+        message.replyTo.send(InferenceResult(scores, watch.elapsedMilliseconds));
       } catch (e) {
         message.replyTo.send('$e');
       }
@@ -117,11 +123,7 @@ class InferenceIsolate {
   /// `"input_range": "[0, 255]"`). Dividing by 255 here would silently destroy
   /// accuracy without throwing -- it is the single most likely integration bug
   /// in this project.
-  static Object _preprocess(
-    Uint8List bytes,
-    int size, {
-    required bool quantised,
-  }) {
+  static Object _preprocess(Uint8List bytes, int size, {required bool quantised}) {
     final raw = img.decodeImage(bytes);
     if (raw == null) throw const FormatException('Undecodable image');
 
@@ -139,12 +141,7 @@ class InferenceIsolate {
     // held-out field images: mean confidence 0.649 antialiased vs 0.609
     // without, and 6 of the 12 dropped below the 0.60 threshold -- i.e. half
     // of them would reach the user as "not sure" purely from this line.
-    final resized = img.copyResize(
-      decoded,
-      width: size,
-      height: size,
-      interpolation: img.Interpolation.average,
-    );
+    final resized = img.copyResize(decoded, width: size, height: size, interpolation: img.Interpolation.average);
 
     if (quantised) {
       final buffer = List.generate(
@@ -167,11 +164,7 @@ class InferenceIsolate {
         (y) => List.generate(size, (x) {
           final p = resized.getPixel(x, y);
           // Cast to double, do NOT scale.
-          return <double>[
-            p.r.toDouble(),
-            p.g.toDouble(),
-            p.b.toDouble(),
-          ];
+          return <double>[p.r.toDouble(), p.g.toDouble(), p.b.toDouble()];
         }),
       ),
     );

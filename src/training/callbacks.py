@@ -8,7 +8,6 @@ few epochs makes that failure visible while there is still time to react.
 
 from __future__ import annotations
 
-import csv
 import json
 import time
 from pathlib import Path
