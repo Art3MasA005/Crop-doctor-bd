@@ -22,9 +22,9 @@ users.
 </p>
 
 > **Status:** model trained and evaluated; the app works end to end on an
-> Android emulator — scan, diagnosis, Grad-CAM, sourced guidance, history,
-> Bangla and English. Not yet tested on a physical phone, and sourced
-> treatment is still missing for 4 of the 14 diseases.
+> Android phone — scan, diagnosis, Grad-CAM, sourced guidance, history,
+> Bangla and English. Sourced treatment is still missing for 4 of the 14
+> diseases.
 
 ---
 
@@ -321,7 +321,6 @@ BRRI.
 - [x] History, on-device Grad-CAM, settings, *How reliable is this?* screen
 - [ ] Sourced treatment for the remaining 4 diseases (tomato bacterial spot, leaf mold, septoria; corn gray leaf spot)
 - [ ] Agronomist review of the English translations
-- [ ] Test on physical phones and replace the desktop latency figures
 - [ ] Signed release APK on GitHub Releases
 - [ ] v1.1: eggplant, with self-collected field validation set
 - [ ] Optional FastAPI "second opinion" endpoint for when connectivity exists
