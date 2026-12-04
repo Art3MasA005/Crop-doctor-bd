@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/disease_classifier.dart';
+import '../../domain/repositories/leaf_explainer.dart';
 import '../../domain/repositories/photo_store.dart';
 import '../../domain/repositories/profile_photo_store.dart';
 import '../../domain/repositories/scan_history_repository.dart';
@@ -43,6 +44,11 @@ final profilePhotoStoreProvider = Provider<ProfilePhotoStore>(
 final classifierLoaderProvider = Provider<Future<DiseaseClassifier> Function()>(
   (ref) => throw UnimplementedError('Override classifierLoaderProvider in main.dart'),
 );
+
+/// Loads the Grad-CAM model behind the result overlay. Null -- the default,
+/// and what tests get unless they ask -- means the app has none, and the
+/// result screen shows no overlay toggle.
+final explainerLoaderProvider = Provider<Future<LeafExplainer> Function()?>((ref) => null);
 
 /// How strict sign-in is. Overridden in main.dart.
 final signInPolicyProvider = Provider<SignInPolicy>((ref) => SignInPolicy.verifyCredentials);

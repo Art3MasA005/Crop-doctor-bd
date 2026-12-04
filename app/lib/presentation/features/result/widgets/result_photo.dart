@@ -23,6 +23,7 @@ class ResultPhoto extends StatefulWidget {
     required this.collapse,
     required this.dimmed,
     this.bytes,
+    this.overlay,
   });
 
   final ScanImage image;
@@ -41,6 +42,10 @@ class ResultPhoto extends StatefulWidget {
   /// The just-taken photo, already in memory: shown instead of reading the
   /// saved file back, so the picture never blinks between the two.
   final Uint8List? bytes;
+
+  /// Laid exactly over a real photo (never a cut-out), inside the photo's
+  /// own clip and these transforms, so it settles and collapses with it.
+  final Widget? overlay;
 
   @override
   State<ResultPhoto> createState() => _ResultPhotoState();
@@ -73,8 +78,13 @@ class _ResultPhotoState extends State<ResultPhoto> with SingleTickerProviderStat
 
   Widget get _picture {
     final bytes = widget.bytes;
-    if (bytes != null) return Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true);
-    return ScanArt(image: widget.image, fit: BoxFit.contain);
+    if (bytes != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true), ?widget.overlay],
+      );
+    }
+    return ScanArt(image: widget.image, fit: BoxFit.contain, overlay: widget.overlay);
   }
 
   @override

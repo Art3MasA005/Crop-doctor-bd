@@ -878,6 +878,12 @@ abstract class AppLocalizations {
   /// **'Not verified yet'**
   String get notVerifiedYet;
 
+  /// No description provided for @seeTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'See sourced treatment'**
+  String get seeTreatment;
+
   /// No description provided for @consultOfficer.
   ///
   /// In en, this message translates to:
@@ -1022,11 +1028,11 @@ abstract class AppLocalizations {
   /// **'Treatment type'**
   String get treatmentType;
 
-  /// No description provided for @treatmentOrganic.
+  /// Treatment tab for sourced field measures that use no pesticide (fertiliser, water, removing sick plants). Not called organic: none of it is an organic pesticide.
   ///
   /// In en, this message translates to:
-  /// **'Organic'**
-  String get treatmentOrganic;
+  /// **'Without chemicals'**
+  String get treatmentCultural;
 
   /// No description provided for @treatmentChemical.
   ///
@@ -1039,6 +1045,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source: not added yet'**
   String get sourceNotAdded;
+
+  /// Under each piece of guidance: the publication and page it is quoted from.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String sourceLine(String source);
+
+  /// Heading over the warnings a source attaches to chemical use.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution'**
+  String get chemicalCaution;
+
+  /// English mode only: why the disease guidance below is not translated. Doses are never re-worded.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.'**
+  String get guidanceInBangla;
 
   /// No description provided for @detailPrevention.
   ///
@@ -1501,6 +1525,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is the only screen in the app that shows a raw percentage.'**
   String get modelInfoPercentNote;
+
+  /// Result photo toggle (screen-reader label), off: lays a Grad-CAM spotlight over the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show where the app looked'**
+  String get attentionShow;
+
+  /// Same toggle, on.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide where the app looked'**
+  String get attentionHide;
+
+  /// No description provided for @attentionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding where the app looked…'**
+  String get attentionLoading;
+
+  /// Under the toggle while the spotlight is on: lit areas are what the model relied on.
+  ///
+  /// In en, this message translates to:
+  /// **'The bright parts are where the app looked'**
+  String get attentionShown;
+
+  /// The Grad-CAM map was all zero: nothing to draw.
+  ///
+  /// In en, this message translates to:
+  /// **'No part of the photo stood out'**
+  String get attentionNothing;
+
+  /// No description provided for @attentionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t show this for this photo'**
+  String get attentionFailed;
 }
 
 class _AppLocalizationsDelegate

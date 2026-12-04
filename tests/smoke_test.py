@@ -162,6 +162,12 @@ def main() -> int:
         print(f"       {name:<8} {info['input_dtype']:>7} -> "
               f"{info['output_dtype']:<7} sums to {info['output_sums_to']:.3f}")
 
+    from src.export.cam import export_gradcam, verify_cam_tflite
+    cam_info = verify_cam_tflite(export_gradcam(cfg, model, manifest),
+                                 len(class_names))
+    print(f"       gradcam  cam {cam_info['cam_shape']} "
+          f"probs sum to {cam_info['probs_sum']:.3f}")
+
     df = run_benchmark(cfg, manifest, variants, split="test_field", limit=40)
     print()
     print(df[["variant", "size_mb", "latency_mean_ms", "accuracy"]]

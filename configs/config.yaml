@@ -170,6 +170,12 @@ export:
   representative_samples: 300
   # INT8 with uint8 in/out -- what the Flutter app consumes.
   int8_io: true
+  # Also export model_cam_int8.tflite: the classifier plus a per-class Grad-CAM
+  # output (gradient through the head in closed form; see src/export/cam.py),
+  # which the app runs for the result screen's overlay. Desktop CPU, effv2b0:
+  # 6.0 ms at 4 threads, 15.1 ms at 1 -- *faster* than model_int8 (28.3 / 48.2
+  # ms), whose dynamic batch dim keeps XNNPACK off part of the graph.
+  gradcam: true
 
 evaluation:
   # Predictions below this confidence become "uncertain" in the app.

@@ -408,6 +408,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notVerifiedYet => 'Not verified yet';
 
   @override
+  String get seeTreatment => 'See sourced treatment';
+
+  @override
   String get consultOfficer => 'Consult an officer';
 
   @override
@@ -482,13 +485,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treatmentType => 'Treatment type';
 
   @override
-  String get treatmentOrganic => 'Organic';
+  String get treatmentCultural => 'Without chemicals';
 
   @override
   String get treatmentChemical => 'Chemical';
 
   @override
   String get sourceNotAdded => 'Source: not added yet';
+
+  @override
+  String sourceLine(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get chemicalCaution => 'Caution';
+
+  @override
+  String get guidanceInBangla =>
+      'Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.';
 
   @override
   String get detailPrevention => 'Prevention';
@@ -752,4 +767,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modelInfoPercentNote =>
       'This is the only screen in the app that shows a raw percentage.';
+
+  @override
+  String get attentionShow => 'Show where the app looked';
+
+  @override
+  String get attentionHide => 'Hide where the app looked';
+
+  @override
+  String get attentionLoading => 'Finding where the app looked…';
+
+  @override
+  String get attentionShown => 'The bright parts are where the app looked';
+
+  @override
+  String get attentionNothing => 'No part of the photo stood out';
+
+  @override
+  String get attentionFailed => 'Couldn\'t show this for this photo';
 }

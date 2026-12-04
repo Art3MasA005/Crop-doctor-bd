@@ -55,29 +55,37 @@ def ensure_float32_saved_model(cfg: Config, num_classes: int,
     lossless. The smoke test never caught this because it runs on CPU, where
     ``configure_gpu`` leaves the policy at float32.
     """
-    from tensorflow.keras import mixed_precision
-
     if not model_path.exists():
         # Nothing to rebuild from (e.g. the smoke test exports directly).
         return saved_model_dir
 
-    from src.models.factory import build_model
-
-    # Deliberately unconditional. The policy active *here* says nothing about
-    # the one the SavedModel was written under -- export_tflite.py never calls
-    # configure_gpu, so it always reads float32 even for a GPU-trained fp16
-    # graph. Rebuilding costs seconds and is always correct.
     log.info("Rebuilding SavedModel in float32 for TFLite conversion "
              "(training graph may carry the mixed_float16 policy).")
-    mixed_precision.set_global_policy("float32")
-
-    model = build_model(cfg.model, num_classes, cfg.data.image_size)
-    model.load_weights(str(model_path))
+    model = load_float32_model(cfg, num_classes, model_path)
 
     fp32_dir = saved_model_dir.parent / "saved_model_fp32"
     model.export(str(fp32_dir))
     log.info("Float32 SavedModel written: %s", fp32_dir)
     return fp32_dir
+
+
+def load_float32_model(cfg: Config, num_classes: int,
+                       model_path: Path) -> tf.keras.Model:
+    """The trained classifier, rebuilt under a float32 policy.
+
+    Deliberately unconditional. The policy active *here* says nothing about
+    the one the checkpoint was trained under -- export_tflite.py never calls
+    configure_gpu, so it always reads float32 even for a GPU-trained fp16
+    graph. Rebuilding costs seconds and is always correct.
+    """
+    from tensorflow.keras import mixed_precision
+
+    from src.models.factory import build_model
+
+    mixed_precision.set_global_policy("float32")
+    model = build_model(cfg.model, num_classes, cfg.data.image_size)
+    model.load_weights(str(model_path))
+    return model
 
 
 def _converter_from(saved_model_dir: Path) -> tf.lite.TFLiteConverter:
@@ -99,6 +107,13 @@ def convert_float16(saved_model_dir: Path) -> bytes:
 def convert_int8(saved_model_dir: Path, representative_fn: Callable,
                  int8_io: bool = True) -> bytes:
     converter = _converter_from(saved_model_dir)
+    apply_int8(converter, representative_fn, int8_io)
+    return converter.convert()
+
+
+def apply_int8(converter: tf.lite.TFLiteConverter,
+               representative_fn: Callable, int8_io: bool = True) -> None:
+    """The one INT8 recipe, shared by the classifier and its Grad-CAM build."""
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
     converter.representative_dataset = representative_fn
     converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
@@ -108,8 +123,6 @@ def convert_int8(saved_model_dir: Path, representative_fn: Callable,
         # no float conversion -- meaningfully faster on mid-range phones.
         converter.inference_input_type = tf.uint8
         converter.inference_output_type = tf.uint8
-
-    return converter.convert()
 
 
 # --------------------------------------------------------------------------- #

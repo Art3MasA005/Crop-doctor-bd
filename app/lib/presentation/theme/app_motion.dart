@@ -12,6 +12,8 @@ abstract final class AppCurves {
 }
 
 abstract final class AppDurations {
+  /// DESIGN.md §motion: "Everything else: 150ms fades".
+  static const fade = Duration(milliseconds: 150);
   static const press = Duration(milliseconds: 220);
   static const colorChange = Duration(milliseconds: 300);
   static const screenSlide = Duration(milliseconds: 500);

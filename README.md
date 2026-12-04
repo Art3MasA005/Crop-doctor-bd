@@ -1,11 +1,63 @@
-# Crop Disease Detector
+# Crop Doctor BD
 
-On-device plant disease classification for Bangladeshi crops. Rice, potato,
-tomato and corn — 20 classes, fully offline, no network required at inference.
+**Photograph a leaf, find out what is wrong with it — offline, in Bangla or English.**
 
-> **Status:** ML pipeline complete, trained and evaluated. Flutter app runs
-> end-to-end on a device (camera or gallery -> diagnosis); treatment content
-> is not written yet.
+Crop Doctor is an Android app for farmers in Bangladesh. From a single photo it
+recognises 14 diseases and healthy leaves across rice, potato, tomato and corn,
+runs entirely on the phone with no internet connection, and tells the farmer
+what to do with advice quoted word for word from Bangladeshi government
+agricultural publications (BRRI, BARI, BWMRI and DAE).
+
+Behind the app is a machine-learning pipeline built around the question most
+plant-disease projects skip: **does the model still work on a real photo taken
+in a field?** On held-out field photos it is right 83% of the time (`test_field`),
+against 94% on lab images (`test_lab`) — and the app shows both numbers to its
+users.
+
+<p align="center">
+  <img src="docs/screenshots/splash.gif" width="180" alt="Launch animation into sign-in" />
+  <img src="docs/screenshots/home.webp" width="180" alt="Home" />
+  <img src="docs/screenshots/result.webp" width="180" alt="Diagnosis with a certainty band" />
+  <img src="docs/screenshots/gradcam.webp" width="180" alt="Where the model looked" />
+</p>
+
+> **Status:** model trained and evaluated; the app works end to end on an
+> Android emulator — scan, diagnosis, Grad-CAM, sourced guidance, history,
+> Bangla and English. Not yet tested on a physical phone, and sourced
+> treatment is still missing for 4 of the 14 diseases.
+
+---
+
+## What the app does
+
+| | |
+|---|---|
+| **Works offline** | A 7.5 MB INT8 TensorFlow Lite model runs on the phone, in a background isolate so the screen never freezes. Nothing is uploaded. |
+| **Says when it is not sure** | Below 60% confidence it names no disease and asks for a better photo. A photo that is not a leaf, or a leaf of a crop it does not know, is turned away with its own message. |
+| **Shows certainty, not a raw percentage** | *Fairly sure*, *Likely* or *Not sure*, as a three-step band. A raw percentage appears only on an advanced Model info screen. |
+| **Shows where it looked** | A Grad-CAM overlay keeps the part of the leaf the model used bright and dims the rest, so a farmer or extension officer can see whether it looked at the lesion or the background. |
+| **Quotes its advice** | Symptoms, cause, treatment (with and without chemicals) and prevention, quoted in Bangla with the publication and page. Where no government source was found, the app says *Not verified yet* rather than filling the gap. |
+| **Is honest about accuracy** | A *How reliable is this?* screen shows field and lab accuracy, accuracy per crop, and a list of what the app cannot do. |
+| **Keeps a history** | Every scan is saved on the phone (SQLite) and can be reopened or filtered by crop. Full Bangla and English interface. |
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/treatment.webp" width="170" /><br /><sub>Sourced treatment</sub></td>
+    <td align="center"><img src="docs/screenshots/not_sure.webp" width="170" /><br /><sub>Not sure: retake tips</sub></td>
+    <td align="center"><img src="docs/screenshots/not_a_leaf.webp" width="170" /><br /><sub>Not a leaf</sub></td>
+    <td align="center"><img src="docs/screenshots/history.webp" width="170" /><br /><sub>History</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/reliability.webp" width="170" /><br /><sub>How reliable is this?</sub></td>
+    <td align="center"><img src="docs/screenshots/reliability_crops.webp" width="170" /><br /><sub>Field accuracy per crop</sub></td>
+    <td align="center"><img src="docs/screenshots/result_bn.webp" width="170" /><br /><sub>Result in Bangla</sub></td>
+    <td align="center"><img src="docs/screenshots/detail_bn.webp" width="170" /><br /><sub>Guidance in Bangla</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots from the release build on an Android emulator, scanning held-out
+field photos from the test set. The launch animation is rendered frame by frame
+at 60 fps.</sub>
 
 ---
 
@@ -82,6 +134,18 @@ INT8 costs 0.42 pp of test_field accuracy. Latency is **desktop CPU**, where XNN
 float path is well optimised — on ARM the ordering reverses, and real
 on-device numbers are still to be measured. Generated automatically into
 `runs/<experiment>/export/benchmark.md`.
+
+### Grad-CAM on the phone
+
+TensorFlow Lite has no autodiff, so the app ships a second INT8 model
+(`model_cam.tflite`, 7.8 MB) that emits the last feature map together with the
+gradient of each class logit through the head (GAP → Dense → BatchNorm → Dense),
+written out in closed form. `tests/test_cam.py` checks it against
+`tf.GradientTape` for every class. It runs in 6.0 ms on a desktop CPU (4
+threads), loads only when the user first taps the overlay, and its map matches
+float Grad-CAM with a median Pearson r of 0.914 on 48 field images from `val`
+(the float map's peak cell is lit in 43 of 48). The remaining gap comes from the
+INT8 backbone itself — it is what the phone actually computes.
 
 ---
 
@@ -185,13 +249,15 @@ src/
     evaluation/          lab/field metrics, Grad-CAM
     export/              TFLite variants, benchmark harness
 scripts/                 prepare_data · train · evaluate · export_tflite · predict
-tests/                   30 unit tests + end-to-end smoke test
-app/                     Flutter Android app
-    lib/data/ml/         model loader + isolate inference
-    lib/domain/          Certainty, Prediction
-    lib/presentation/    camera · result · uncertain · theme · widgets
-    assets/models/       bundled INT8 model + labels
-docs/                    MODEL_CARD.md · ARCHITECTURE.md
+tests/                   42 unit tests + end-to-end smoke test
+app/                     Flutter Android app (Riverpod, layered)
+    lib/data/            TFLite isolates (classifier, Grad-CAM) · SQLite history · content
+    lib/domain/          entities (Certainty, Prediction, DiseaseGuidance) · repositories
+    lib/presentation/    features: camera · result · detail · history · reliability ·
+                         settings · auth · profile · splash — plus theme and motion
+    assets/models/       INT8 classifier + Grad-CAM model + labels
+    assets/content/      Bangla guidance, quoted with publication and page
+docs/                    MODEL_CARD.md · ARCHITECTURE.md · screenshots/
 ```
 
 Every experiment writes to `runs/<name>/` with a config fingerprint, so results
@@ -214,14 +280,21 @@ false` on pre-Turing cards.
 ## Testing
 
 ```bash
-make test                    # 30 unit tests
+make test                    # 42 Python unit tests
 python tests/smoke_test.py   # full pipeline on synthetic data
+cd app && flutter test       # 227 widget, unit and golden tests
 ```
 
-The unit tests prioritise the two failures that would invalidate every
+The Python tests prioritise the two failures that would invalidate every
 published number: wrong folder→class mapping, and split leakage. One test
 deliberately feeds corrupt data to confirm the leakage assertion actually
-fires.
+fires; another checks the closed-form Grad-CAM gradient against
+`tf.GradientTape` for every class.
+
+On the app side, golden tests lock the rendering of every designed screen,
+and one test fails if anything in the inference path normalises the pixels —
+the model expects raw 0–255 values, and dividing by 255 would silently wreck
+its accuracy.
 
 ---
 
@@ -244,8 +317,11 @@ BRRI.
 - [x] Grad-CAM explainability
 - [x] TFLite float32/float16/int8 + benchmark
 - [x] Flutter app — camera + gallery, isolate inference, abstention UI
-- [ ] Bangla treatment content, sourced from BRRI/DAE publications
-- [ ] History, on-device Grad-CAM, settings
+- [x] Bangla guidance quoted from BRRI, BARI, BWMRI and DAE (treatment sourced for 10 of 14 diseases)
+- [x] History, on-device Grad-CAM, settings, *How reliable is this?* screen
+- [ ] Sourced treatment for the remaining 4 diseases (tomato bacterial spot, leaf mold, septoria; corn gray leaf spot)
+- [ ] Test on physical phones and replace the desktop latency figures
+- [ ] Signed release APK on GitHub Releases
 - [ ] v1.1: eggplant, with self-collected field validation set
 - [ ] Optional FastAPI "second opinion" endpoint for when connectivity exists
 

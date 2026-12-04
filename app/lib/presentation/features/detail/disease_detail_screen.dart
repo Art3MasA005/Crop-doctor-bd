@@ -1,11 +1,14 @@
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../domain/entities/certainty.dart';
+import '../../../domain/entities/disease_guidance.dart';
 import '../../../domain/entities/scan_record.dart';
 import '../../l10n/app_language.dart';
 import '../../l10n/labels.dart';
+import '../../providers/disease_guidance_providers.dart';
 import '../../motion/entrance_stagger.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_layout.dart';
@@ -18,16 +21,17 @@ import '../result/widgets/result_pill.dart';
 import '../result/widgets/status_chip.dart';
 import 'widgets/detail_hero.dart';
 import 'widgets/detail_section.dart';
+import 'widgets/guidance_list.dart';
 import 'widgets/not_verified_placeholder.dart';
 import 'widgets/treatment_section.dart';
 
 /// Disease detail: the scan at the top, then status, name, crop, Certainty
 /// and the five content sections.
 ///
-/// Every section shows "Not verified yet". Symptoms, cause, treatment,
-/// prevention and when to consult get filled only from sourced BRRI / DAE
-/// content, never from guesses.
-class DiseaseDetailScreen extends StatefulWidget {
+/// Each section shows guidance quoted from BRRI, BARI, BWMRI or DAE
+/// publications with its source, or "Not verified yet" where none has been
+/// found: never a guess.
+class DiseaseDetailScreen extends ConsumerStatefulWidget {
   const DiseaseDetailScreen({
     super.key,
     required this.diagnosis,
@@ -49,28 +53,47 @@ class DiseaseDetailScreen extends StatefulWidget {
   static const _gap = 14.0;
 
   @override
-  State<DiseaseDetailScreen> createState() => _DiseaseDetailScreenState();
+  ConsumerState<DiseaseDetailScreen> createState() => _DiseaseDetailScreenState();
 }
 
-class _DiseaseDetailScreenState extends State<DiseaseDetailScreen> {
-  var _treatment = TreatmentType.organic;
+class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
+  var _treatment = TreatmentType.cultural;
 
   List<Widget> _content(BuildContext context) {
     final l10n = context.l10n;
     final lang = context.appLanguage;
     final diagnosis = widget.diagnosis;
+    // Loading or failed content reads as "nothing sourced": the placeholders
+    // are already the honest answer, so there is no spinner.
+    final guidance = ref.watch(diseaseGuidanceProvider(diagnosis.classId)).valueOrNull ?? DiseaseGuidance.none;
+    // Any quoted section puts Bangla on an English screen, so any one of them
+    // needs the note explaining why.
+    final hasGuidance = [
+      guidance.symptoms,
+      guidance.cause,
+      guidance.whenToConsult,
+      ...guidance.cultural,
+      ...guidance.chemical,
+      ...guidance.prevention,
+    ].any((g) => g != null);
     return [
       StatusChip(healthy: diagnosis.isHealthy),
       Semantics(header: true, child: Text(l10n.diseaseName(diagnosis.classId), style: AppType.diseaseXl(lang))),
       Text(l10n.crop(diagnosis.crop), style: AppType.cropSubtitle(lang)),
       CertaintyPill(certainty: widget.certainty, tone: PillTone.card),
-      DetailSection(title: l10n.detailSymptoms, children: const [NotVerifiedPlaceholder()]),
-      DetailSection(title: l10n.detailCause, children: const [NotVerifiedPlaceholder()]),
-      TreatmentSection(type: _treatment, onChanged: (type) => setState(() => _treatment = type)),
-      DetailSection(title: l10n.detailPrevention, children: const [NotVerifiedPlaceholder()]),
-      DetailSection(title: l10n.detailWhenToConsult, children: const [NotVerifiedPlaceholder()]),
+      if (hasGuidance && lang == AppLanguage.en) Text(l10n.guidanceInBangla, style: AppType.bodySoft(lang)),
+      _section(l10n.detailSymptoms, [?guidance.symptoms]),
+      _section(l10n.detailCause, [?guidance.cause]),
+      TreatmentSection(type: _treatment, guidance: guidance, onChanged: (type) => setState(() => _treatment = type)),
+      _section(l10n.detailPrevention, guidance.prevention),
+      _section(l10n.detailWhenToConsult, [?guidance.whenToConsult]),
     ];
   }
+
+  static Widget _section(String title, List<Guidance> items) => DetailSection(
+    title: title,
+    children: [if (items.isEmpty) const NotVerifiedPlaceholder() else GuidanceList(items)],
+  );
 
   Widget _body(BuildContext context) {
     const radius = BorderRadius.vertical(top: Radius.circular(AppRadius.sheet));

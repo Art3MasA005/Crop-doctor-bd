@@ -150,6 +150,7 @@
   "certaintyLabel": "Certainty",
   "whatToDo": "What to do",
   "notVerifiedYet": "Not verified yet",
+  "seeTreatment": "See sourced treatment",
   "consultOfficer": "Consult an officer",
   "beforeYouTreat": "Before you treat the crop",
   "otherPossibilities": "Other possibilities",
@@ -176,9 +177,25 @@
   "detailSymptoms": "Symptoms",
   "detailCause": "Cause",
   "treatmentType": "Treatment type",
-  "treatmentOrganic": "Organic",
+  "treatmentCultural": "Without chemicals",
+  "@treatmentCultural": {
+    "description": "Treatment tab for sourced field measures that use no pesticide (fertiliser, water, removing sick plants). Not called organic: none of it is an organic pesticide."
+  },
   "treatmentChemical": "Chemical",
   "sourceNotAdded": "Source: not added yet",
+  "sourceLine": "Source: {source}",
+  "@sourceLine": {
+    "description": "Under each piece of guidance: the publication and page it is quoted from.",
+    "placeholders": { "source": { "type": "String" } }
+  },
+  "chemicalCaution": "Caution",
+  "@chemicalCaution": {
+    "description": "Heading over the warnings a source attaches to chemical use."
+  },
+  "guidanceInBangla": "Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.",
+  "@guidanceInBangla": {
+    "description": "English mode only: why the disease guidance below is not translated. Doses are never re-worded."
+  },
   "detailPrevention": "Prevention",
   "detailWhenToConsult": "When to consult",
 
@@ -282,5 +299,15 @@
   "modelInfoNoScanYet": "No scan yet",
   "@modelInfoNoScanYet": {"description": "Model info: no leaf has been checked since the app opened."},
   "modelInfoSessionNote": "Last inference and confidence are from the newest scan since the app opened.",
-  "modelInfoPercentNote": "This is the only screen in the app that shows a raw percentage."
+  "modelInfoPercentNote": "This is the only screen in the app that shows a raw percentage.",
+  "attentionShow": "Show where the app looked",
+  "@attentionShow": {"description": "Result photo toggle (screen-reader label), off: lays a Grad-CAM spotlight over the photo."},
+  "attentionHide": "Hide where the app looked",
+  "@attentionHide": {"description": "Same toggle, on."},
+  "attentionLoading": "Finding where the app looked…",
+  "attentionShown": "The bright parts are where the app looked",
+  "@attentionShown": {"description": "Under the toggle while the spotlight is on: lit areas are what the model relied on."},
+  "attentionNothing": "No part of the photo stood out",
+  "@attentionNothing": {"description": "The Grad-CAM map was all zero: nothing to draw."},
+  "attentionFailed": "Couldn't show this for this photo"
 }

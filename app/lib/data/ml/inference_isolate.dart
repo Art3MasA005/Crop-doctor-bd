@@ -2,8 +2,9 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
-import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
+
+import 'image_preprocessing.dart';
 
 /// Request sent to the inference isolate: raw encoded image bytes (JPEG/PNG).
 class _InferRequest {
@@ -104,7 +105,7 @@ class InferenceIsolate {
       if (message is! _InferRequest) return;
       final watch = Stopwatch()..start();
       try {
-        final input = _preprocess(message.imageBytes, init.inputSize, quantised: isQuantised);
+        final input = preprocessPhoto(message.imageBytes, init.inputSize, quantised: isQuantised).tensor;
 
         final Object output = isQuantised ? [List<int>.filled(numClasses, 0)] : [List<double>.filled(numClasses, 0)];
         interpreter.run(input, output);
@@ -118,62 +119,6 @@ class InferenceIsolate {
         message.replyTo.send('$e');
       }
     });
-  }
-
-  /// Decode and resize only.
-  ///
-  /// **The pixel values are NOT normalised, and must never be.** The Keras
-  /// model was built with `include_preprocessing=True`, so rescaling and
-  /// normalisation are baked into the graph and the exported model expects raw
-  /// 0-255 input (see `assets/models/model_metadata.json`, which records
-  /// `"input_range": "[0, 255]"`). Dividing by 255 here would silently destroy
-  /// accuracy without throwing -- it is the single most likely integration bug
-  /// in this project.
-  static Object _preprocess(Uint8List bytes, int size, {required bool quantised}) {
-    final raw = img.decodeImage(bytes);
-    if (raw == null) throw const FormatException('Undecodable image');
-
-    // Apply the EXIF orientation flag. Android stores most captures rotated
-    // with a flag rather than rotating the pixels, so without this the model
-    // sees a sideways leaf while the user sees an upright one.
-    final decoded = img.bakeOrientation(raw);
-
-    // `average` (box filter), NOT `linear`.
-    //
-    // Training and evaluation resize with tf.image.resize(antialias=True), and
-    // a phone photo is downscaled by more than 10x to reach 224px. Plain
-    // bilinear point-samples that reduction and aliases away exactly the
-    // fine-grained texture the diseases are distinguished by. Measured on 12
-    // held-out field images: mean confidence 0.649 antialiased vs 0.609
-    // without, and 6 of the 12 dropped below the 0.60 threshold -- i.e. half
-    // of them would reach the user as "not sure" purely from this line.
-    final resized = img.copyResize(decoded, width: size, height: size, interpolation: img.Interpolation.average);
-
-    if (quantised) {
-      final buffer = List.generate(
-        1,
-        (_) => List.generate(
-          size,
-          (y) => List.generate(size, (x) {
-            final p = resized.getPixel(x, y);
-            return <int>[p.r.toInt(), p.g.toInt(), p.b.toInt()];
-          }),
-        ),
-      );
-      return buffer;
-    }
-
-    return List.generate(
-      1,
-      (_) => List.generate(
-        size,
-        (y) => List.generate(size, (x) {
-          final p = resized.getPixel(x, y);
-          // Cast to double, do NOT scale.
-          return <double>[p.r.toDouble(), p.g.toDouble(), p.b.toDouble()];
-        }),
-      ),
-    );
   }
 }
 

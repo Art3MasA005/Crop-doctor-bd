@@ -7,10 +7,13 @@ import '../../../domain/entities/scan_record.dart';
 import '../../l10n/app_language.dart';
 import '../../l10n/labels.dart';
 import '../../motion/sheet_entrance.dart';
+import '../../providers/attention_providers.dart';
 import '../../theme/app_layout.dart';
 import '../../theme/app_motion.dart';
 import '../../widgets/line_icon.dart';
 import '../../widgets/round_icon_button.dart';
+import 'widgets/attention_controls.dart';
+import 'widgets/attention_overlay.dart';
 import 'widgets/diagnosis_sheet.dart';
 import 'widgets/result_photo.dart';
 import 'widgets/uncertain_sheet.dart';
@@ -58,6 +61,12 @@ class _ScanResultViewState extends State<ScanResultView> with SingleTickerProvid
   bool _othersOpen = false;
   bool _showAnyway = false;
 
+  /// Grad-CAM overlay on, and whether it was ever on: once asked for, the
+  /// overlay stays mounted so turning it off and on again fades instead of
+  /// recomputing.
+  bool _attentionOn = false;
+  bool _attentionAsked = false;
+
   @override
   void dispose() {
     _expandCurve.dispose();
@@ -92,11 +101,30 @@ class _ScanResultViewState extends State<ScanResultView> with SingleTickerProvid
     ];
   }
 
+  void _toggleAttention() => setState(() {
+    _attentionOn = !_attentionOn;
+    _attentionAsked = true;
+  });
+
+  /// Only a real photo can be explained, and only for a class on screen.
+  AttentionRequest? _attentionRequest(Diagnosis? shown) {
+    final image = widget.record.image;
+    final path = image is PhotoScanImage ? image.path : null;
+    if (shown == null || (widget.photoBytes == null && path == null)) return null;
+    return AttentionRequest(
+      scanId: widget.record.id,
+      classId: shown.classId,
+      bytes: widget.photoBytes,
+      photoPath: path,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final outcome = widget.record.outcome;
     final guess = outcome is Refusal ? outcome.bestGuess : null;
     final shown = outcome is Diagnosis ? outcome : (_showAnyway ? guess : null);
+    final attention = _attentionRequest(shown);
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -134,6 +162,9 @@ class _ScanResultViewState extends State<ScanResultView> with SingleTickerProvid
                 sheetTop: height - rest,
                 collapse: _expandCurve,
                 dimmed: shown == null,
+                overlay: attention != null && _attentionAsked
+                    ? AttentionOverlay(request: attention, visible: _attentionOn)
+                    : null,
               ),
             ),
             Positioned(
@@ -141,6 +172,21 @@ class _ScanResultViewState extends State<ScanResultView> with SingleTickerProvid
               left: 16,
               child: RoundIconButton(glyph: LineGlyph.back, semanticLabel: context.l10n.back, onPressed: widget.onBack),
             ),
+            if (attention != null)
+              Positioned(
+                top: top,
+                right: 16,
+                left: 16 + AppSize.roundButton + 12,
+                // Goes with the photo when the sheet expands over it.
+                child: AnimatedBuilder(
+                  animation: _expandCurve,
+                  builder: (context, child) => IgnorePointer(
+                    ignoring: _expandCurve.value > 0.5,
+                    child: Opacity(opacity: 1 - _expandCurve.value, child: child),
+                  ),
+                  child: AttentionControls(request: attention, on: _attentionOn, onToggle: _toggleAttention),
+                ),
+              ),
             Positioned(
               left: 0,
               right: 0,

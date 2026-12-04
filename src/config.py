@@ -151,6 +151,7 @@ class ExportCfg:
     variants: List[str] = field(default_factory=lambda: ["float32", "float16", "int8"])
     representative_samples: int = 300
     int8_io: bool = True
+    gradcam: bool = True
 
 
 @dataclass

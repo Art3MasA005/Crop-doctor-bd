@@ -1,15 +1,18 @@
 import 'dart:io';
 
 import 'package:crop_disease_detector/domain/entities/app_user.dart';
+import 'package:crop_disease_detector/domain/entities/disease_guidance.dart';
 import 'package:crop_disease_detector/domain/entities/division.dart';
 import 'package:crop_disease_detector/domain/entities/language.dart';
 import 'package:crop_disease_detector/domain/entities/scan_record.dart';
 import 'package:crop_disease_detector/domain/repositories/auth_repository.dart';
+import 'package:crop_disease_detector/domain/repositories/disease_guidance_repository.dart';
 import 'package:crop_disease_detector/domain/repositories/scan_history_repository.dart';
 import 'package:crop_disease_detector/domain/repositories/settings_repository.dart';
 import 'package:crop_disease_detector/domain/validation/phone_number.dart';
 import 'package:crop_disease_detector/l10n/app_localizations.dart';
 import 'package:crop_disease_detector/presentation/providers/dependencies.dart';
+import 'package:crop_disease_detector/presentation/providers/disease_guidance_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +52,7 @@ Widget testHost(
   Language language = Language.en,
   FakeAuthRepository? auth,
   List<ScanRecord> scans = const [],
+  DiseaseGuidanceRepository guidance = const NoGuidance(),
   List<Override> overrides = const [],
 }) => ProviderScope(
   overrides: [
@@ -56,6 +60,7 @@ Widget testHost(
     authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
     settingsRepositoryProvider.overrideWithValue(FakeSettings(language)),
     scanHistoryRepositoryProvider.overrideWithValue(FakeHistory(scans)),
+    diseaseGuidanceRepositoryProvider.overrideWithValue(guidance),
   ],
   child: MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -69,6 +74,15 @@ Widget testHost(
     home: child,
   ),
 );
+
+/// No sourced guidance: every detail section shows its placeholder, as the
+/// goldens were drawn.
+class NoGuidance implements DiseaseGuidanceRepository {
+  const NoGuidance();
+
+  @override
+  Future<DiseaseGuidance> forClass(String classId) async => DiseaseGuidance.none;
+}
 
 class FakeSettings implements SettingsRepository {
   FakeSettings(this.language);

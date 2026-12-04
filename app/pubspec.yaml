@@ -38,6 +38,7 @@ flutter:
   generate: true
 
   assets:
+    - assets/content/
     - assets/models/
     - assets/svg/
 

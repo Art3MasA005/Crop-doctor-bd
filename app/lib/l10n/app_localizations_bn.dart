@@ -408,6 +408,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get notVerifiedYet => 'তথ্য যাচাই করা হয়নি';
 
   @override
+  String get seeTreatment => 'সূত্রসহ চিকিৎসা দেখুন';
+
+  @override
   String get consultOfficer => 'কৃষি কর্মকর্তার পরামর্শ নিন';
 
   @override
@@ -482,13 +485,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get treatmentType => 'চিকিৎসার ধরন';
 
   @override
-  String get treatmentOrganic => 'জৈব';
+  String get treatmentCultural => 'রাসায়নিক ছাড়া';
 
   @override
   String get treatmentChemical => 'রাসায়নিক';
 
   @override
   String get sourceNotAdded => 'উৎস: এখনো যোগ করা হয়নি';
+
+  @override
+  String sourceLine(String source) {
+    return 'উৎস: $source';
+  }
+
+  @override
+  String get chemicalCaution => 'সতর্কতা';
+
+  @override
+  String get guidanceInBangla =>
+      'নির্দেশনা BRRI, BARI, BWMRI ও DAE-এর প্রকাশনা থেকে হুবহু নেওয়া।';
 
   @override
   String get detailPrevention => 'প্রতিরোধ';
@@ -749,4 +764,22 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get modelInfoPercentNote =>
       'অ্যাপে শুধু এই স্ক্রিনেই কাঁচা শতাংশ দেখানো হয়।';
+
+  @override
+  String get attentionShow => 'অ্যাপ ছবির কোথায় দেখেছে, দেখান';
+
+  @override
+  String get attentionHide => 'অ্যাপ ছবির কোথায় দেখেছে, লুকান';
+
+  @override
+  String get attentionLoading => 'অ্যাপ কোথায় দেখেছে, খোঁজা হচ্ছে…';
+
+  @override
+  String get attentionShown => 'উজ্জ্বল অংশগুলোই অ্যাপ দেখেছে';
+
+  @override
+  String get attentionNothing => 'ছবির কোনো অংশ আলাদা করে ধরা পড়েনি';
+
+  @override
+  String get attentionFailed => 'এই ছবির জন্য এটি দেখানো গেল না';
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../domain/entities/certainty.dart';
 import '../../../../domain/entities/scan_record.dart';
 import '../../../l10n/app_language.dart';
 import '../../../l10n/labels.dart';
 import '../../../motion/entrance_stagger.dart';
+import '../../../providers/disease_guidance_providers.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/app_button.dart';
@@ -20,7 +22,7 @@ import 'status_chip.dart';
 /// The result sheet for a diagnosis (`resultSheet`): status, name, crop,
 /// notes, then Certainty, What to do, Consult an officer (Likely only) and
 /// Other possibilities. "Show anyway" uses it too, with one segment.
-class DiagnosisSheet extends StatelessWidget {
+class DiagnosisSheet extends ConsumerWidget {
   const DiagnosisSheet({
     super.key,
     required this.diagnosis,
@@ -45,11 +47,16 @@ class DiagnosisSheet extends StatelessWidget {
   final VoidCallback onScanAnother;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final lang = context.appLanguage;
     final certainty = diagnosis.certainty;
     final healthy = diagnosis.isHealthy;
+    // "Not verified yet" only while no sourced treatment exists for the class;
+    // claiming it when the detail screen has cited advice misleads the farmer.
+    final guidance = ref.watch(diseaseGuidanceProvider(diagnosis.classId)).valueOrNull;
+    final sourced = guidance != null && (guidance.cultural.isNotEmpty || guidance.chemical.isNotEmpty);
+    final whatToDo = sourced ? l10n.seeTreatment : l10n.notVerifiedYet;
 
     final head = <Widget>[
       StatusChip(healthy: healthy),
@@ -65,12 +72,12 @@ class DiagnosisSheet extends StatelessWidget {
           tone: PillTone.lime,
           icon: LineGlyph.leaf,
           onTap: onDetails,
-          semanticLabel: '${l10n.whatToDo}. ${l10n.notVerifiedYet}',
+          semanticLabel: '${l10n.whatToDo}. $whatToDo',
           trailing: const LineIcon(LineGlyph.chevronRight),
           child: _PillText(
             caption: l10n.whatToDo,
             captionColor: AppColors.onLime,
-            value: Text(l10n.notVerifiedYet, style: AppType.pillValue(lang)),
+            value: Text(whatToDo, style: AppType.pillValue(lang)),
           ),
         ),
       if (certainty == Certainty.likely)

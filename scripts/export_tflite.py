@@ -63,6 +63,8 @@ def main() -> int:
                  name, info["input_shape"], info["input_dtype"],
                  info["output_dtype"], info["output_sums_to"])
 
+    cam_path = _export_gradcam(cfg, manifest)
+
     if not args.skip_benchmark:
         from src.export.benchmark import run_benchmark  # noqa: PLC0415
         df = run_benchmark(cfg, manifest, variants,
@@ -72,12 +74,31 @@ def main() -> int:
         print()
 
     if args.bundle:
-        _bundle_for_app(cfg, variants, Path(args.bundle))
+        _bundle_for_app(cfg, variants, Path(args.bundle), cam_path)
 
     return 0
 
 
-def _bundle_for_app(cfg: Config, variants: dict, target: Path) -> None:
+def _export_gradcam(cfg: Config, manifest: pd.DataFrame) -> Path | None:
+    """The Grad-CAM model the app's overlay runs. Needs the Keras checkpoint."""
+    model_path = cfg.run_dir / "model.keras"
+    if not cfg.export.gradcam or not model_path.exists():
+        return None
+
+    from src.export.cam import export_gradcam, verify_cam_tflite  # noqa: PLC0415
+    from src.export.quantize import load_float32_model  # noqa: PLC0415
+
+    num_classes = int(manifest["class_index"].nunique())
+    model = load_float32_model(cfg, num_classes, model_path)
+    path = export_gradcam(cfg, model, manifest)
+    info = verify_cam_tflite(path, num_classes)
+    log.info("gradcam  verified: input %s -> cam %s (probs sum to %.3f)",
+             info["input_dtype"], info["cam_shape"], info["probs_sum"])
+    return path
+
+
+def _bundle_for_app(cfg: Config, variants: dict, target: Path,
+                    cam_path: Path | None = None) -> None:
     """Copy exactly what the Flutter app needs into its assets directory."""
     target.mkdir(parents=True, exist_ok=True)
 
@@ -88,6 +109,8 @@ def _bundle_for_app(cfg: Config, variants: dict, target: Path) -> None:
         return
 
     shutil.copy2(preferred, target / "model.tflite")
+    if cam_path is not None:
+        shutil.copy2(cam_path, target / "model_cam.tflite")
 
     labels = Path(cfg.paths.processed_dir) / "labels.json"
     if labels.exists():

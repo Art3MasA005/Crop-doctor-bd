@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "language": "bn",
+  "about": "Disease guidance shown on the detail screen. Every entry is quoted from the cited government publication; nothing is written from memory. A null field has no sourced value yet and is listed under the class's todo. 'cultural' means measures without pesticides; 'chemical' means pesticide, fungicide or bactericide use, never shown without its source. 'when_to_consult' quotes a general instruction on getting expert advice before pesticide use (BRRI for rice, DAE for the other crops); none of the sources gives a disease-specific point at which to call an extension officer.",
+  "sources": {
+    "brri_adc_2025": {
+      "publisher": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI)",
+      "title": "আধুনিক ধানের চাষ",
+      "edition": "২০২৫",
+      "url": "https://brri.gov.bd/site/page/f6770eb7-bbda-4ccb-a618-52d5176ab31f",
+      "retrieved": "2026-12-03"
+    },
+    "brri_dcs_2024": {
+      "publisher": "বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI)",
+      "title": "ধান চাষের সমস্যা",
+      "edition": "ষষ্ঠ সংস্করণ ২০২৪",
+      "url": "https://brri.gov.bd/site/page/f6770eb7-bbda-4ccb-a618-52d5176ab31f",
+      "retrieved": "2026-12-04"
+    },
+    "bari_kph_10": {
+      "publisher": "বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট (BARI)",
+      "title": "কৃষি প্রযুক্তি হাতবই",
+      "edition": "দশম সংস্করণ",
+      "url": "https://bari.gov.bd/pages/static-pages/6922dd2a933eb65569e13c23",
+      "retrieved": "2026-12-03"
+    },
+    "bwmri_hm1": {
+      "publisher": "বাংলাদেশ গম ও ভুট্টা গবেষণা ইনস্টিটিউট (BWMRI)",
+      "title": "বিডাব্লিউএমআরআই হাইব্রিড ভুট্টা-১ (জাত পরিচিতি লিফলেট)",
+      "edition": null,
+      "url": "https://bwmri.gov.bd/pages/static-pages/6922df1a933eb65569e1fe1b",
+      "retrieved": "2026-12-03"
+    },
+    "dae_kj": {
+      "publisher": "কৃষি সম্প্রসারণ অধিদপ্তর (DAE)",
+      "title": "কৃষকের জানালা",
+      "edition": null,
+      "url": "https://krishokerjanala.gov.bd",
+      "retrieved": "2026-12-03"
+    }
+  },
+  "classes": {
+    "rice___bacterial_leaf_blight": {
+      "symptoms": {
+        "text": "চারা রোপণের ১৫-৩০ দিনের মধ্যে এবং বয়স্ক গাছে এ রোগ দেখা যায়। আক্রান্ত চারা গাছের গোড়া পঁচে যায়, পাতা নেতিয়ে পড়ে হলুদাভ হয়ে মারা যায়। এ অবস্থাকে কৃসেক বলে। রোগাক্রান্ত কাণ্ডের গোড়ায় চাপ দিলে আঁঠালো ও দুর্গন্ধযুক্ত পুঁজ বের হয়। বয়স্ক গাছে সাধারণত সর্বোচ্চ কুশি পর্যায় থেকে পাতাপোড়া লক্ষণ দেখা যায়। প্রথমে পাতার অগ্রভাগ থেকে কিনারা বরাবর আক্রান্ত হয়ে নিচের দিকে বাড়তে থাকে। আক্রান্ত অংশ প্রথমে শুষ্ক জলছাপ এবং পরে হলুদাভ হয়ে খড়ের রঙ ধারণ করে। ক্রমশ সম্পূর্ণ পাতাটাই মরে শুকিয়ে যায়।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" }
+      },
+      "cause": {
+        "text": "ব্যাকটেরিয়া পাতার ক্ষত স্থান দিয়ে প্রবেশ করে। অতি মাত্রায় ইউরিয়া সারের ব্যবহার, শিলাবৃষ্টি ও ঝড়ো আবহাওয়া এ রোগ বিস্তারে সাহায্য করে।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" }
+      },
+      "treatment": {
+        "cultural": [
+          { "text": "সুষম মাত্রায় সার ব্যবহার করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } },
+          { "text": "রোগ দেখা দিলে অতিরিক্ত ৫ কেজি/বিঘা হারে পটাশ সার উপরিপ্রয়োগ করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } },
+          { "text": "ঝড়-বৃষ্টি এবং রোগ দেখা দেওয়ার পর ইউরিয়া সারের উপরিপ্রয়োগ সাময়িক বন্ধ রাখুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } },
+          { "text": "কৃসেক হলে আক্রান্ত জমির পানি শুকিয়ে ৭-১০ দিন পর আবার সেচ দিন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } }
+        ],
+        "chemical": [
+          { "text": "রোগের প্রাথমিক অবস্থায় DPN (Disease Preventive Nutrients)-দ্রবন অর্থাৎ ৬০ গ্রাম পটাশ, ৩০ গ্রাম থিওভিট এবং ২০ গ্রাম জিংক সালফেট অথবা ৩ গ্রাম চিলেটেড জিংক ১০ লিটার পানিতে মিশিয়ে ৫ শতাংশ জমিতে স্প্রে করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } }
+        ]
+      },
+      "prevention": [
+        { "text": "রোগাক্রান্ত জমির ফসল কাটার পর নাড়া পুড়িয়ে ফেলুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৬" } },
+        { "text": "আক্রান্ত ক্ষেত থেকে বীজ সংগ্রহ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/15" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "বালাইনাশক ব্যবহারের আগে তার সঠিক নাম ও প্রয়োগবিধি অভিজ্ঞ কৃষি কর্মকর্তাদের কাছ থেকে অথবা বোতল বা ড্রামের গায়ে লেখা থেকে জেনে নিতে হবে।", "cite": { "src": "brri_dcs_2024", "at": "পৃ. ৭৯" } },
+      "todo": []
+    },
+    "rice___brown_spot": {
+      "symptoms": {
+        "text": "রোগ হলে পাতায় প্রথমে ছোট ছোট বাদামি দাগ দেখা যায়। দাগের মাঝখানটা হালকা বাদামি রঙের হয়। অনেক সময় দাগের চারদিকে হলুদ আভা দেখা যায়।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" }
+      },
+      "cause": {
+        "text": "এটি ছত্রাকজনিত রোগ।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" }
+      },
+      "treatment": {
+        "cultural": [
+          { "text": "জমিতে জৈব সার প্রয়োগ করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } },
+          { "text": "অতিরিক্ত ৫ কেজি/বিঘা হারে ইউরিয়া ও পটাশ সার উপরিপ্রয়োগ করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } },
+          { "text": "সুষম মাত্রায় সার ব্যবহার করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } },
+          { "text": "আমন মওসুমে অক্টোবরের বৃষ্টিপাত বন্ধ হলে পরিপূরক সেচের ব্যবস্থা করতে হবে।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } }
+        ],
+        "chemical": [
+          { "text": "বীজ উৎপাদনের জন্য দুধ অবস্থায় ফলিকুর অথবা রোভরাল ১০ দিন অন্তর দু'বার স্প্রে করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } }
+        ]
+      },
+      "prevention": [
+        { "text": "কারবেণ্ডাজিম জাতীয় ছত্রাকনাশক দিয়ে (বীজ ০.৩% দ্রবণে ১০-১২ ঘণ্টা ভিজিয়ে) বীজ শোধন করুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৯" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "বালাইনাশক ব্যবহারের আগে তার সঠিক নাম ও প্রয়োগবিধি অভিজ্ঞ কৃষি কর্মকর্তাদের কাছ থেকে অথবা বোতল বা ড্রামের গায়ে লেখা থেকে জেনে নিতে হবে।", "cite": { "src": "brri_dcs_2024", "at": "পৃ. ৭৯" } },
+      "todo": [
+        "treatment.chemical: the source names Folicur and Rovral for seed crops but gives no dose; TODO: verify against BRRI publication"
+      ]
+    },
+    "rice___tungro": {
+      "symptoms": {
+        "text": "চারা অবস্থা থেকে গাছে ফুল ফোটা পর্যন্ত যেকোন সময়ে এ রোগ দেখা দিতে পারে। ধানের ক্ষেতে বিক্ষিপ্তভাবে গাছের পাতা কমলা-হলুদ রঙ ধারণ করে, পাতায় ক্লোরোসিস দেখা দেয়। অনেক ক্ষেত্রে সালফার বা নাইট্রোজেন সারের ঘাটতিজনিত কারণে এবং ঠাণ্ডার প্রকোপে হলুদাভ হতে পারে, তবে কমলা হলুদ হয়না। সেক্ষেত্রে সমস্ত জমির ধান বিক্ষিপ্তভাবে না হয়ে সমভাবে হলুদাভ রঙ ধারণ করবে। গাছের প্রাথমিক অবস্থায় আক্রান্ত হয়ে বাড়-বাড়তি ও কুশি কমে যায়, ফলে আক্রান্ত গাছ সুস্থ গাছের তুলনায় খাটো হয়।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" }
+      },
+      "cause": {
+        "text": "টুংরো ভাইরাসজনিত রোগ। সবুজ পাতাফড়িং এ রোগের বাহক।",
+        "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" }
+      },
+      "treatment": {
+        "cultural": [
+          { "text": "রোগের প্রাথমিক অবস্থায় রোগাক্রান্ত গাছ তুলে মাটিতে পুঁতে ফেলুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" } },
+          { "text": "নিবিড় ধান এলাকায় বিকল্প পোষক/মুড়ি ধান তুলে মাটিতে পুঁতে ফেলুন অথবা জমিতে চাষ দিয়ে মাটির সঙ্গে মিশিয়ে দিন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" } },
+          { "text": "আলো-ফাঁদ ব্যবহার করে বাহক পোকা সবুজ পাতাফড়িং মেরে ফেলুন।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" } }
+        ],
+        "chemical": [
+          { "text": "আমন ও আউশ ধানের বীজতলায় সবুজ পাতাফড়িং দেখা গেলে হাতজাল বা কীটনাশক প্রয়োগ করে দমনের ব্যবস্থা নিন। বীজতলায় বীজ বপনের ৮-১০ দিন পর এবং চারা উঠানোর ৪-৫ দিন আগে কীটনাশক প্রয়োগ করা।", "cite": { "src": "brri_adc_2025", "at": "পৃ. ৮৫" } },
+          { "text": "হাত জালের প্রতি একশত টানে ৪০-৫০ টি সবুজ পাতাফড়িং পাওয়া গেলে অনুমোদিত কীটনাশক অনুমোদিত মাত্রায় ব্যবহার করা যেতে পারে। যেমন: ফেনথয়েট ১০ লিটার পানিতে ২০ মিলি প্রতি ৫ শতক হারে।", "cite": { "src": "dae_kj", "at": "crop-problem/40" } }
+        ]
+      },
+      "prevention": [
+        { "text": "টুংরো আক্রান্ত জমির আশেপাশে বীজতলা করা থেকে বিরত থাকুন।", "cite": { "src": "dae_kj", "at": "crop-problem/40" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "বালাইনাশক ব্যবহারের আগে তার সঠিক নাম ও প্রয়োগবিধি অভিজ্ঞ কৃষি কর্মকর্তাদের কাছ থেকে অথবা বোতল বা ড্রামের গায়ে লেখা থেকে জেনে নিতে হবে।", "cite": { "src": "brri_dcs_2024", "at": "পৃ. ৭৯" } },
+      "todo": []
+    },
+    "rice___healthy": { "healthy": true },
+    "potato___late_blight": {
+      "symptoms": {
+        "text": "এ রোগের আক্রমণে প্রথমে পাতায় ছোপ ছোপ ভেজা হালকা সবুজ গোলাকার বা এলোমেলো দাগ দেখা দেয়, যা দ্রুত কালো হয়ে পচে যায়। গাছের কাণ্ড এবং টিউবারেও এ রোগের আক্রমণ দেখা যায়। সকাল বেলা মাঠে গেলে পাতার নিচে সাদা সাদা পাউডারের মত ছত্রাক দেখা যায়। তীব্র আক্রমণে সম্পূর্ণ জমির ফসল নষ্ট হয়ে যায়। নিম্ন তাপমাত্রা এবং কুয়াশাযুক্ত আবহাওয়ায় আক্রান্ত গাছ, দ্রুত লতাপাতা ও কাণ্ডসহ পচে যায় এবং ২-৩ দিনের মধ্যেই মাঠের সমস্ত গাছই মরে যেতে পারে। আক্রান্ত টিউবারের গায়ে ও ভিতরের অংশে গাঢ় বাদামী থেকে কালচে দাগ পড়ে।",
+        "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" }
+      },
+      "cause": {
+        "text": "ফাইটোপথোরা ইনফেস্টান্স (Phytophthora infestans) নামক ছত্রাকের আক্রমণে এ রোগ হয়ে থাকে। ঠাণ্ডা ও ভেজা আবহাওয়া এ রোগ বিস্তারের জন্য অনুকূল। এ রোগের প্রধান উৎস হল আক্রান্ত বীজ।",
+        "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" }
+      },
+      "treatment": {
+        "cultural": [
+          { "text": "আক্রান্ত জমিতে সেচ বন্ধ করে দিতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" } },
+          { "text": "সারিতে ভালোভাবে মাটি উঁচু করে দিতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" } }
+        ],
+        "chemical": [
+          { "text": "নিম্ন তাপমাত্রা, কুয়াশাচ্ছন্ন আবহাওয়া ও বৃষ্টির পূর্বাভাস পাওয়ার সাথে সাথে রোগ প্রতিরোধের জন্য ৭-১০ দিন অন্তর অন্তর ম্যানকোজেব গোত্রের ছত্রাকনাশক যেমন- ডাইথেন এম-৪৫/ইন্ডোফিল ইত্যাদি প্রতি লিটার পানিতে ২ গ্রাম হারে স্প্রে করতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+          { "text": "জমিতে রোগ দেখা দেওয়া মাত্রই ৭ দিন অন্তর অন্তর নিম্নের যে কোন একটি ছত্রাকনাশক বা ছত্রাকনাশকের মিশ্রণ স্প্রে করতে হবে: সিকিউর (২ গ্রাম/লিটার) অথবা এক্রোভেট এম জেড (২ গ্রাম/লিটার) অথবা মেলোডি ডুও ৪ গ্রাম + সিকিউর ২ গ্রাম (প্রতি লিটার পানিতে) অথবা এক্রোভেট এম জেড ২ গ্রাম + সিকিউর ১ গ্রাম (প্রতি লিটার পানিতে) অথবা মেলোডি ডুও ১ গ্রাম + এক্রোভেট এম জেড ২ গ্রাম (প্রতি লিটার পানিতে)।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } }
+        ]
+      },
+      "prevention": [
+        { "text": "রোগ প্রতিরোধী বা সহনশীল জাত ব্যবহার করা যেতে পারে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" } },
+        { "text": "রোগমুক্ত বীজ ব্যবহার করতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ২৯" } },
+        { "text": "আগাম জাতের আলু চাষ করতে হবে এবং আগে সংগ্রহ করতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+        { "text": "হিমাগারে আলু রাখার আগে অত্যন্ত সতর্কতার সাথে বীজ বাছাই করতে হবে, যাতে কোনভাবে রোগাক্রান্ত আলু সুস্থ বীজের সাথে না থাকে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+        { "text": "রোগাক্রান্ত গাছ দিয়ে আলুর স্তূপ বা সংগৃহীত আলু ঢেকে রাখা যাবে না।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+        { "text": "আলুর মৌসুমে নিয়মিত মাঠ পরিদর্শন করতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+        { "text": "আক্রান্ত জমি হতে বীজ আলু সংগ্রহ করা যাবে না।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } }
+      ],
+      "warnings": [
+        { "text": "মেটালেক্সিল গোত্রের ছত্রাকনাশকের বিরুদ্ধে ফাইটোপথোরা ইনফেস্টান্স এর নতুন রেস তৈরি হওয়ায় এখন থেকে ঐ গোত্রের ছত্রাকনাশক ব্যবহার করা যাবে না।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } },
+        { "text": "কীটনাশক ব্যবহারের পূর্বে স্প্রেকারীকে অবশ্যই এপ্রোন, হাত মোজা, সানগ্লাস ও মাস্ক ব্যবহার করা বাধ্যতামূলক। তাছাড়াও বাতাসের অনুকূলে সব সময় স্প্রে করতে হবে।", "cite": { "src": "bari_kph_10", "at": "পৃ. ৩০" } }
+      ],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "todo": []
+    },
+    "potato___early_blight": {
+      "symptoms": {
+        "text": "বয়স্ক পাতায় রোগের লক্ষণ প্রথম দেখা যায়। আক্রান্ত পাতার উপর কাল বা বাদামী রংয়ের বৃত্তাকার দাগ পড়ে। ক্ষত স্থানটি অনেকগুলি ছোট বড় বৃত্তের সমষ্টি। পাতার মত কাণ্ডেও বৃত্তাকার দাগ দেখা যায়।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/699" }
+      },
+      "cause": null,
+      "treatment": {
+        "cultural": [
+          { "text": "পরিমিত ও সময়মত সুষম সার ও সেচ প্রয়োগ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } }
+        ],
+        "chemical": [
+          { "text": "আলু রোপনের ২৫-৩০ দিন পর পর প্রতিরোধ হিসেবে প্রতি লিটার পানিতে ২ গ্রাম মেনকোজেব/প্রপিনেব গ্রুপের ছত্রাকনাশক যেমন: ডাইথেন এম ৪৫ বা ইন্ডোফিল এম ৪৫ বা এন্ট্রাকোল ৭ দিন পর পর স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+          { "text": "ধ্বসা দেখার সাথে সাথে প্রতি লিটার পানিতে ২ গ্রাম ম্যানকোজেব + সাইমোক্সানিল গ্রুপের সানোক্সানিল ৭২ ডব্লিউপি বা মাইক্রো ৭২ ডব্লিউপি বা এক্সাটামিল ৭২ ডব্লিউপি স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } }
+        ]
+      },
+      "prevention": [
+        { "text": "আক্রান্ত ক্ষেত থেকে বীজ সংগ্রহ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+        { "text": "একই জমিতে বার বার আলু চাষ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+        { "text": "সুস্থ, সবল ও রোগ সহনশীল জাত চাষ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+        { "text": "প্রতি লিটার পানিতে ৩ গ্রাম প্রোভেক্স ২০০ ডব্লিউপি বা ম্যাপভেক্স ৭৫ ডব্লিউপি দিয়ে বীজ আলুতে স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+        { "text": "নিয়মিত ক্ষেত পরিদর্শন করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } },
+        { "text": "সুষম সার প্রয়োগ করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/699" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "The DAE page also lists mancozeb + metalaxyl products (Ridomil Gold, Sandomil, Metaril) for this disease. They are left out because BARI's Krishi Projukti Hatboi (10th ed., p. 30) says metalaxyl-group fungicides must no longer be used on potato, as new Phytophthora infestans races resist them.",
+        "The DAE wording 'রোপনের ২৫-৩০ দিন পর পর ... ৭ দিন পর পর' is quoted as written; it reads as 'from 25-30 days after planting, every 7 days'."
+      ],
+      "todo": [
+        "cause: TODO: verify against BRRI publication"
+      ]
+    },
+    "potato___healthy": { "healthy": true },
+    "tomato___late_blight": {
+      "symptoms": {
+        "text": "পাতার উপর ফ্যাকাসে অথবা ফিকে সবুজ রংয়ের গোলাকার অথবা এলোমেলো পানি ভেজা দাগ পড়ে। কুয়াশাচ্ছন্ন ও মেঘলা আবহাওয়ায় দাগ সংখ্যা ও আকার দ্রুত বাড়তে থাকে। বাদামী থেকে কালচে রং ধারণ করে। রোগের আক্রমণ বেশী হলে গাছের কাণ্ডেও রোগের লক্ষণ প্রকাশ পায়। রোগের লক্ষণ দেখা দেয়ার ৩-৪ দিনের মধ্যে গাছ ঝলসে যায় ও দ্রুত মহামারী আকারে ছড়িয়ে পড়ে।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/815" }
+      },
+      "cause": null,
+      "treatment": {
+        "cultural": [
+          { "text": "পরিমিত সার ব্যবহার করা, সকালে সেচ প্রয়োগ করা ও উত্তম নিষ্কাশন ব্যবস্থা রাখা।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } }
+        ],
+        "chemical": [
+          { "text": "রোগের আক্রমণ বেশী হলে প্রতি লিটার পানিতে ২ গ্রাম সিকিউর মিশিয়ে স্প্রে করলে ভাল ফল পাওয়া যায়।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } }
+        ]
+      },
+      "prevention": [
+        { "text": "আক্রান্ত ক্ষেত থেকে বীজ সংগ্রহ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } },
+        { "text": "একই জমিতে বার বার টমেটো চাষ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } },
+        { "text": "অতিরিক্ত নাইট্রোজেন সার প্রয়োগ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } },
+        { "text": "শেষ বিকালে সেচ দিবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } },
+        { "text": "সুস্থ, সবল ও রোগ সহনশীল জাত চাষ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } },
+        { "text": "নিয়মিত ক্ষেত পরিদর্শন করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/815" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "The DAE page also recommends mancozeb + metalaxyl products (Ridomil Gold, Cormy, Metaril, Mancosil, Crazy) as a preventive spray. They are left out because the pathogen is the same Phytophthora infestans that BARI (Krishi Projukti Hatboi 10th ed., p. 30) says now resists metalaxyl-group fungicides. A tomato-specific statement from BARI or DAE would settle it."
+      ],
+      "todo": [
+        "cause: TODO: verify against BRRI publication",
+        "treatment.chemical: preventive (non-metalaxyl) spray for tomato; TODO: verify against BRRI publication"
+      ]
+    },
+    "tomato___early_blight": {
+      "symptoms": {
+        "text": "বয়স্ক পাতায় রোগের লক্ষণ প্রথম দেখা যায়। আক্রান্ত পাতার উপর কাল বা বাদামী রংয়ের বৃত্তাকার দাগ পড়ে। ক্ষত স্থানটি অনেকগুলি ছোট বড় বৃত্তের সমষ্টি। পাতার মত কাণ্ডে ও ফলেও বৃত্তাকার দাগ দেখা যায়।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/814" }
+      },
+      "cause": null,
+      "treatment": {
+        "cultural": [
+          { "text": "পরিমিত ও সময়মত সুষম সার ও সেচ প্রয়োগ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } }
+        ],
+        "chemical": [
+          { "text": "পাতায় ২/১টি দাগ দেখার সাথে সাথে প্রতি লিটার পানিতে ২ গ্রাম আইপ্রোডিয়ন বা মেনকোজেব গ্রুপের ছত্রাকনাশক যেমন: রোভরাল বা ডাইথেন এম ৪৫ স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } }
+        ]
+      },
+      "prevention": [
+        { "text": "আক্রান্ত ক্ষেত থেকে বীজ সংগ্রহ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } },
+        { "text": "একই জমিতে বার বার টমেটো চাষ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } },
+        { "text": "সুস্থ, সবল ও রোগ সহনশীল জাত চাষ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } },
+        { "text": "প্রতি লিটার পানিতে ২ গ্রাম আইপ্রোডিয়ন বা মেনকোজেব গ্রুপের ছত্রাকনাশক যেমন: রোভরাল বা ডাইথেন এম ৪৫ মিশিয়ে বীজ শোধন করা।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } },
+        { "text": "নিয়মিত ক্ষেত পরিদর্শন করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } },
+        { "text": "সুষম সার প্রয়োগ করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/814" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "todo": [
+        "cause: TODO: verify against BRRI publication"
+      ]
+    },
+    "tomato___yellow_leaf_curl_virus": {
+      "symptoms": {
+        "text": "আক্রান্ত গাছ খর্বাকৃতি হয়। পাতার গায়ে ঢেউয়ের মত ভাঁজের সৃষ্টি হয়। বয়স্ক পাতা পুরু ও মচমচে হয়ে যায়। অতিরিক্ত শাখা প্রশাখা বের হয় ও ফুল ফল ধারণ ক্ষমতা হারিয়ে ফেলে।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/812" }
+      },
+      "cause": {
+        "text": "সাদা মাছি দ্বারা ভাইরাস ছড়ায়।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/812" }
+      },
+      "treatment": {
+        "cultural": [
+          { "text": "আক্রান্ত গাছ সংগ্রহ করে ধ্বংস করা।", "cite": { "src": "dae_kj", "at": "crop-problem/812" } }
+        ],
+        "chemical": [
+          { "text": "ভাইরাসের বাহক পোকা দমনের জন্য ডায়ামেথেয়ট, এসাটাফ, এডমেয়ার, টিডো ইত্যাদি যে কোন একটি ১ মিলি/লিটার হারে পানিতে মিশিয়ে স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/812" } }
+        ]
+      },
+      "prevention": [
+        { "text": "রোগমুক্ত গাছ থেকে বীজ সংগ্রহ করা।", "cite": { "src": "dae_kj", "at": "crop-problem/812" } },
+        { "text": "রোগ প্রতিরোধ ক্ষমতা সম্পন্ন জাত ব্যবহার করা।", "cite": { "src": "dae_kj", "at": "crop-problem/812" } },
+        { "text": "বারি হাইব্রিড টমেটো-১১ জাতটি টমেটোর হলুদ পাতা কুঁকড়ানো ভাইরাস (TYLCV) এবং ঢলে পড়া জনিত রোগের প্রতি সহনশীল।", "cite": { "src": "bari_kph_10", "at": "পৃ. ১৪৫" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "DAE names this 'টমেটো লিফ কার্ল রোগ' (whitefly-borne leaf curl). BARI names the same whitefly-borne virus 'টমেটোর হলুদ পাতা কুঁকড়ানো ভাইরাস (TYLCV)', which is this class."
+      ],
+      "todo": []
+    },
+    "tomato___bacterial_spot": {
+      "symptoms": null,
+      "cause": null,
+      "treatment": { "cultural": [], "chemical": [] },
+      "prevention": [],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "Searched on 2026-12-04, not found: DAE Krishoker Janala (every crop-problem entry; tomato has 811-822, none for this disease), BARI Krishi Projukti Hatboi 10th ed. (tomato chapter pp. 139-146 and the plant disease chapter from p. 539), and DAE BAMIS crop disease pages (tomato lists only late and early blight).",
+        "DAE has a chilli bacterial leaf spot entry (crop-problem/647) and the BARI handbook covers chilli bacterial leaf spot in its spice-crop chapter. Both are for chilli, not tomato, so nothing is carried over."
+      ],
+      "todo": [
+        "symptoms: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "cause: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.cultural: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.chemical: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "prevention: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication"
+      ]
+    },
+    "tomato___leaf_mold": {
+      "symptoms": null,
+      "cause": null,
+      "treatment": { "cultural": [], "chemical": [] },
+      "prevention": [],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "Searched on 2026-12-04, not found: DAE Krishoker Janala (every crop-problem entry; tomato has 811-822, none for this disease), BARI Krishi Projukti Hatboi 10th ed. (tomato chapter pp. 139-146 and the plant disease chapter from p. 539), and DAE BAMIS crop disease pages (tomato lists only late and early blight)."
+      ],
+      "todo": [
+        "symptoms: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "cause: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.cultural: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.chemical: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "prevention: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication"
+      ]
+    },
+    "tomato___septoria_leaf_spot": {
+      "symptoms": null,
+      "cause": null,
+      "treatment": { "cultural": [], "chemical": [] },
+      "prevention": [],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "Searched on 2026-12-04, not found: DAE Krishoker Janala (every crop-problem entry; tomato has 811-822, none for this disease), BARI Krishi Projukti Hatboi 10th ed. (tomato chapter pp. 139-146 and the plant disease chapter from p. 539), and DAE BAMIS crop disease pages (tomato lists only late and early blight)."
+      ],
+      "todo": [
+        "symptoms: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "cause: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.cultural: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.chemical: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "prevention: not in any BARI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication"
+      ]
+    },
+    "tomato___healthy": { "healthy": true },
+    "corn___northern_leaf_blight": {
+      "symptoms": {
+        "text": "প্রথমে পাতার নিচের দিকে লম্বা ধূসর দাগ হয় পরে তা পাতার উপরের দিকেও দৃশ্যমান হয়। এক পর্যায়ে পাতা শুকিয়ে যায় এবং গাছ মারা যায়।",
+        "cite": { "src": "dae_kj", "at": "crop-problem/69" }
+      },
+      "cause": null,
+      "treatment": {
+        "cultural": [],
+        "chemical": [
+          { "text": "প্রোপিকোনাজল গ্রুপের টিল্ট ২৫০ ইসি অথবা টেবুকোনাজল গ্রুপের ফলিকুর ২৫ ইসি অথবা এজোক্সিস্টিবিন + ডাইফেনকোনাজল গ্রুপের এমিস্টার টপ ৩২.৫ ইসি ১ মি.লি./লি. হারে পানিতে মিশিয়ে স্প্রে করা।", "cite": { "src": "dae_kj", "at": "crop-problem/69" } }
+        ]
+      },
+      "prevention": [
+        { "text": "আক্রান্ত ক্ষেত থেকে বীজ সংগ্রহ করবেন না।", "cite": { "src": "dae_kj", "at": "crop-problem/69" } },
+        { "text": "রোগ প্রতিরোধ ক্ষমতাসম্পন্ন জাতের যেমন: মোহর চাষ করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/69" } },
+        { "text": "বিডাব্লিউএমআরআই হাইব্রিড ভুট্টা-১ জাতটি পাতা ঝলসানো রোগ (Turcicum leaf blight) সহনশীল।", "cite": { "src": "bwmri_hm1", "at": "জাতের বৈশিষ্ট্য" } },
+        { "text": "ফসল কাটার পর আক্রান্ত গাছ পুড়িয়ে দিন বা অপসারণ করুন।", "cite": { "src": "dae_kj", "at": "crop-problem/69" } }
+      ],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "DAE's 'ভুট্টার পাতা ঝলসানো রোগ' is mapped to northern leaf blight: BWMRI names পাতা ঝলসানো রোগ as Turcicum leaf blight (Exserohilum turcicum), and DAE's symptoms (long grey lesions starting on lower leaves) match it.",
+        "An AIS Krishi Kotha article gives 0.5 ml/l for the same fungicides; the DAE dose (1 ml/l) is kept and the AIS figure is not used.",
+        "UNRESOLVED DOSE CONFLICT, needs a human decision: the BWMRI Hybrid Maize-1 and -2 leaflets and the BARI Hybrid Maize-9 and -16 leaflets (all published by BWMRI) give Tilt 250 EC / Folicur / tebuconazole at 0.5 ml/l, every 15 days, 3-4 times, for পাতা ঝলসানো. DAE crop-problem/69 gives 1 ml/l. The DAE entry is left unchanged until someone decides which source governs."
+      ],
+      "todo": [
+        "cause: TODO: verify against BRRI publication",
+        "treatment.cultural: TODO: verify against BRRI publication"
+      ]
+    },
+    "corn___common_rust": {
+      "symptoms": null,
+      "cause": null,
+      "treatment": {
+        "cultural": [],
+        "chemical": [
+          { "text": "পাতা ঝলসানো (leaf blight), পাতার মরিচা (leaf rust) অথবা পাতার দাগ (leaf spot) রোগ দেখা দিলে টিল্ট ২৫০ ইসি বা ফলিকিউর বা টেবুকোনাজল প্রতি লিটার পানিতে ০.৫ মিলি হারে মিশিয়ে ১৫ দিন অন্তর ৩/৪ বার সম্পূর্ণ গাছে স্প্রে করতে হবে।", "cite": { "src": "bwmri_hm1", "at": "রোগবালাই দমন" } }
+        ]
+      },
+      "prevention": [],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "BWMRI's 'পাতার মরিচা (leaf rust)' is mapped to common rust: BWMRI's own Research Highlights 2024-25 (p. 44) titles its trial 'leaf rust of maize' and names it 'Common leaf rust caused by Puccinia sorghi'.",
+        "The chemical entry is quoted from the BWMRI Hybrid Maize-1 leaflet (রোগবালাই দমন, checked 2026-12-04); the leading 'তথাপি' is dropped. The BWMRI Hybrid Maize-2 leaflet (March 2022) gives the same sentence, and the BARI Hybrid Maize-9 and -16 leaflets published by BWMRI (June 2020) give the same fungicides, dose and interval for পাতার মরিচা.",
+        "Searched on 2026-12-04, no symptoms, cause, cultural measure or prevention found: DAE Krishoker Janala (maize entries 64-78), DAE BAMIS maize disease page (seed and seedling rot, stalk rot, leaf blight, cob and grain rot only), and the six maize leaflets on BWMRI's publications page (none states tolerance to this disease).",
+        "BWMRI Research Highlights, Annual Research Review 2024-25 (English; https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bwmri/2024/12/65aef55862ea4e289b8755306f5092df.pdf) says common leaf rust caused by Puccinia sorghi is prevalent in most maize fields of Bangladesh (pp. 34, 44) and reports a Kharif 2025 fungicide trial at Dinajpur. It is a trial result with no dose and no farmer recommendation, and it is in English, so neither the cause nor any treatment is quoted from it."
+      ],
+      "todo": [
+        "symptoms: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "cause: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.cultural: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "prevention: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication"
+      ]
+    },
+    "corn___gray_leaf_spot": {
+      "symptoms": null,
+      "cause": null,
+      "treatment": { "cultural": [], "chemical": [] },
+      "prevention": [],
+      "warnings": [],
+      "when_to_consult": { "text": "রাসায়নিক বালাইনাশক পরিবেশ ও জনস্বাস্থ্যের জন্য মারাত্বক হুমকি। তাই বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া এটি ব্যবহার করবেন না।", "cite": { "src": "dae_kj", "at": "বিশেষ সতর্কতা বার্তা" } },
+      "editorial_notes": [
+        "Searched on 2026-12-04, not found: DAE Krishoker Janala (maize entries 64-78), DAE BAMIS maize disease page (seed and seedling rot, stalk rot, leaf blight, cob and grain rot only), and the six maize leaflets on BWMRI's publications page (none states tolerance to this disease).",
+        "The BWMRI maize leaflets give a fungicide for 'পাতার দাগ (leaf spot)'. That is a generic name with no pathogen given, so it is not mapped to grey leaf spot (Cercospora zeae-maydis) and nothing is carried over.",
+        "BWMRI Research Highlights, Annual Research Review 2024-25 (English; https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bwmri/2024/12/65aef55862ea4e289b8755306f5092df.pdf): its maize disease section (pp. 34-44) does not mention grey leaf spot."
+      ],
+      "todo": [
+        "symptoms: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "cause: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.cultural: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "treatment.chemical: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication",
+        "prevention: not in any BWMRI/DAE publication searched (see editorial_notes); TODO: verify against BRRI publication"
+      ]
+    },
+    "corn___healthy": { "healthy": true }
+  }
+}

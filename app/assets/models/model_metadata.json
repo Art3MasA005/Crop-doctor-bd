@@ -22,5 +22,14 @@
       "input_dtype": "uint8",
       "output_dtype": "uint8"
     }
+  },
+  "gradcam": {
+    "file": "model_cam_int8.tflite",
+    "size_bytes": 7770336,
+    "outputs": {
+      "probs": "[1, classes]",
+      "cam": "[1, h, w, classes]"
+    },
+    "target": "class logit; maps are ReLU'd, not normalised"
   }
 }

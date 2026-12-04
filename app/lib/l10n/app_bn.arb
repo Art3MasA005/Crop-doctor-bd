@@ -141,6 +141,7 @@
   "certaintyLabel": "নিশ্চয়তা",
   "whatToDo": "করণীয়",
   "notVerifiedYet": "তথ্য যাচাই করা হয়নি",
+  "seeTreatment": "সূত্রসহ চিকিৎসা দেখুন",
   "consultOfficer": "কৃষি কর্মকর্তার পরামর্শ নিন",
   "beforeYouTreat": "ফসলে কিছু দেওয়ার আগে",
   "otherPossibilities": "অন্য সম্ভাবনা",
@@ -165,9 +166,12 @@
   "detailSymptoms": "লক্ষণ",
   "detailCause": "কারণ",
   "treatmentType": "চিকিৎসার ধরন",
-  "treatmentOrganic": "জৈব",
+  "treatmentCultural": "রাসায়নিক ছাড়া",
   "treatmentChemical": "রাসায়নিক",
   "sourceNotAdded": "উৎস: এখনো যোগ করা হয়নি",
+  "sourceLine": "উৎস: {source}",
+  "chemicalCaution": "সতর্কতা",
+  "guidanceInBangla": "নির্দেশনা BRRI, BARI, BWMRI ও DAE-এর প্রকাশনা থেকে হুবহু নেওয়া।",
   "detailPrevention": "প্রতিরোধ",
   "detailWhenToConsult": "কখন পরামর্শ নেবেন",
 
@@ -245,5 +249,11 @@
   "modelInfoConfidenceValue": "{value}%",
   "modelInfoNoScanYet": "এখনো স্ক্যান হয়নি",
   "modelInfoSessionNote": "শেষ বিশ্লেষণ ও আস্থা: অ্যাপ খোলার পর সবশেষ স্ক্যানের।",
-  "modelInfoPercentNote": "অ্যাপে শুধু এই স্ক্রিনেই কাঁচা শতাংশ দেখানো হয়।"
+  "modelInfoPercentNote": "অ্যাপে শুধু এই স্ক্রিনেই কাঁচা শতাংশ দেখানো হয়।",
+  "attentionShow": "অ্যাপ ছবির কোথায় দেখেছে, দেখান",
+  "attentionHide": "অ্যাপ ছবির কোথায় দেখেছে, লুকান",
+  "attentionLoading": "অ্যাপ কোথায় দেখেছে, খোঁজা হচ্ছে…",
+  "attentionShown": "উজ্জ্বল অংশগুলোই অ্যাপ দেখেছে",
+  "attentionNothing": "ছবির কোনো অংশ আলাদা করে ধরা পড়েনি",
+  "attentionFailed": "এই ছবির জন্য এটি দেখানো গেল না"
 }

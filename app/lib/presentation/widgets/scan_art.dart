@@ -15,11 +15,16 @@ import '../theme/app_colors.dart';
 /// square print instead: rounded, white-ringed, with the cut-out's shadow,
 /// so it sits in the slot rather than spilling over the card's text.
 class ScanArt extends StatelessWidget {
-  const ScanArt({super.key, required this.image, this.shadow = true, this.fit = BoxFit.contain});
+  const ScanArt({super.key, required this.image, this.shadow = true, this.fit = BoxFit.contain, this.overlay});
 
   final ScanImage image;
   final bool shadow;
   final BoxFit fit;
+
+  /// Laid over a photo inside its own clip (the result screen's Grad-CAM
+  /// spotlight), so it lines up with the picture however it is framed.
+  /// Ignored for cut-outs.
+  final Widget? overlay;
 
   /// CSS `drop-shadow(0 14px 12px rgba(40,60,20,.22))`: blur 12 is sigma 6.
   static const _shadowOffset = Offset(0, 14);
@@ -27,7 +32,10 @@ class ScanArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (image) {
-    PhotoScanImage(:final path) => shadow ? _PhotoPrint(file: File(path)) : Image.file(File(path), fit: BoxFit.cover),
+    PhotoScanImage(:final path) =>
+      shadow
+          ? _PhotoPrint(file: File(path), overlay: overlay)
+          : Stack(fit: StackFit.expand, children: [Image.file(File(path), fit: BoxFit.cover), ?overlay]),
     IllustrationScanImage(:final assetPath) =>
       shadow
           ? Stack(
@@ -56,9 +64,10 @@ class ScanArt extends StatelessWidget {
 }
 
 class _PhotoPrint extends StatelessWidget {
-  const _PhotoPrint({required this.file});
+  const _PhotoPrint({required this.file, this.overlay});
 
   final File file;
+  final Widget? overlay;
 
   static const _ring = 3.0;
   static const _radiusShare = 0.2;
@@ -84,7 +93,10 @@ class _PhotoPrint extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: radius - const BorderRadius.all(Radius.circular(_ring)),
-            child: Image.file(file, fit: BoxFit.cover, gaplessPlayback: true),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [Image.file(file, fit: BoxFit.cover, gaplessPlayback: true), ?overlay],
+            ),
           ),
         ),
       );

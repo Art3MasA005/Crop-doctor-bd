@@ -84,11 +84,11 @@ void main() {
     expect(find.text('Source: not added yet'), findsNothing);
     await _tapVisible(tester, find.text('Chemical'));
     expect(find.text('Source: not added yet'), findsOneWidget);
-    await _tapVisible(tester, find.text('Organic'));
+    await _tapVisible(tester, find.text('Without chemicals'));
     expect(find.text('Source: not added yet'), findsNothing);
   });
 
-  testWidgets('the detail shows no advice text, only placeholders (invariant 7)', (tester) async {
+  testWidgets('with no sourced guidance the detail shows only placeholders, never advice', (tester) async {
     await _openResult(tester, _lateBlight);
     await tester.tap(find.text('View details'));
     await settle(tester);
@@ -103,7 +103,7 @@ void main() {
       'Symptoms',
       'Cause',
       'What to do',
-      'Organic',
+      'Without chemicals',
       'Chemical',
       'Prevention',
       'When to consult',
