@@ -502,8 +502,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chemicalCaution => 'Caution';
 
   @override
-  String get guidanceInBangla =>
-      'Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.';
+  String get guidanceTranslated =>
+      'Translated from Bangla publications by BRRI, BARI, BWMRI and DAE. Numbers, doses and product names are kept as printed; switch to বাংলা to read the original.';
 
   @override
   String get detailPrevention => 'Prevention';

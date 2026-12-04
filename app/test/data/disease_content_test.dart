@@ -80,6 +80,51 @@ void main() {
     }
   });
 
+  group('English translations', () {
+    // The English app shows text_en. A translation that drops or changes a
+    // number gives a farmer the wrong dose, so every number in the Bangla
+    // quote must appear in the translation, and no number may be added.
+    List<String> numbers(String s) {
+      const bangla = '০১২৩৪৫৬৭৮৯';
+      final latin = s.replaceAllMapped(RegExp('[$bangla]'), (m) => '${bangla.indexOf(m[0]!)}');
+      return RegExp(r'\d+(?:\.\d+)?').allMatches(latin).map((m) => m[0]!).toList()..sort();
+    }
+
+    final items = [for (final entry in diseases.values) ...citedItems(entry)];
+
+    test('every quoted sentence has one, with an English page reference', () {
+      for (final item in items) {
+        expect((item['text_en'] as String?)?.trim(), isNotEmpty, reason: '${item['text']}');
+        expect(((item['cite']! as Map<String, Object?>)['at_en'] as String?)?.trim(), isNotEmpty);
+      }
+    });
+
+    test('keeps every number of the quote, and adds none', () {
+      for (final item in items) {
+        final bn = item['text']! as String;
+        expect(numbers(item['text_en']! as String), numbers(bn), reason: bn);
+      }
+    });
+
+    test('keeps every name the quote prints in Latin script', () {
+      // DPN, TYLCV, Phytophthora infestans: already English in the source.
+      for (final item in items) {
+        final bn = item['text']! as String;
+        for (final word in RegExp(r'[A-Za-z]{2,}').allMatches(bn).map((m) => m[0]!)) {
+          expect(item['text_en'], contains(word), reason: bn);
+        }
+      }
+    });
+
+    test('every source names its publisher and title in English', () {
+      for (final MapEntry(:key, value: source) in sources.entries) {
+        final s = source! as Map<String, Object?>;
+        expect(s['publisher_en'], isA<String>(), reason: key);
+        expect(s['title_en'], isA<String>(), reason: key);
+      }
+    });
+  });
+
   test('no chemical advice recommends a metalaxyl-group fungicide', () {
     // BARI's Krishi Projukti Hatboi (10th ed., p. 30): Phytophthora infestans
     // now resists metalaxyl, so that group must no longer be used. The DAE

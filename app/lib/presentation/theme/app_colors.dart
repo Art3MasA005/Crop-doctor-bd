@@ -63,6 +63,9 @@ abstract final class AppColors {
   static const white = Color(0xFFFFFFFF);
   static const clearWhite = Color(0x00FFFFFF);
 
+  /// [background] at alpha 0, where a scrim fades out.
+  static const backgroundClear = Color(0x00F4F5F0);
+
   /// Glass fill: 135deg white .65 -> .12 at 55% -> .32, over [glassFill].
   static const glassSheenStart = Color(0xA6FFFFFF);
   static const glassSheenMid = Color(0x1FFFFFFF);

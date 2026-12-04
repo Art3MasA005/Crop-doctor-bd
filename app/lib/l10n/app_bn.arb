@@ -171,7 +171,7 @@
   "sourceNotAdded": "উৎস: এখনো যোগ করা হয়নি",
   "sourceLine": "উৎস: {source}",
   "chemicalCaution": "সতর্কতা",
-  "guidanceInBangla": "নির্দেশনা BRRI, BARI, BWMRI ও DAE-এর প্রকাশনা থেকে হুবহু নেওয়া।",
+  "guidanceTranslated": "নির্দেশনা BRRI, BARI, BWMRI ও DAE-এর বাংলা প্রকাশনা থেকে হুবহু নেওয়া।",
   "detailPrevention": "প্রতিরোধ",
   "detailWhenToConsult": "কখন পরামর্শ নেবেন",
 

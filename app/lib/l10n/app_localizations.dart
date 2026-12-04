@@ -1058,11 +1058,11 @@ abstract class AppLocalizations {
   /// **'Caution'**
   String get chemicalCaution;
 
-  /// English mode only: why the disease guidance below is not translated. Doses are never re-worded.
+  /// English mode only: the disease guidance below is a translation of the Bangla quotes; doses and product names are never re-worded.
   ///
   /// In en, this message translates to:
-  /// **'Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.'**
-  String get guidanceInBangla;
+  /// **'Translated from Bangla publications by BRRI, BARI, BWMRI and DAE. Numbers, doses and product names are kept as printed; switch to বাংলা to read the original.'**
+  String get guidanceTranslated;
 
   /// No description provided for @detailPrevention.
   ///

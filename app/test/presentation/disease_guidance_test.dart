@@ -67,33 +67,38 @@ void main() {
     }
   }
 
-  testWidgets('sourced guidance shows with the page it is quoted from', (tester) async {
+  testWidgets('in English, guidance is the translation, with the page it is quoted from', (tester) async {
     await open(tester, 'potato___late_blight', Crop.potato);
+    expect(find.textContaining('caused by a fungus called Phytophthora infestans'), findsOneWidget);
+    expect(find.textContaining('ফাইটোপথোরা ইনফেস্টান্স'), findsNothing);
+    expect(find.textContaining('Krishi Projukti Hatboi (Handbook of Agricultural Technology) 10th edition, p. 29'), findsWidgets);
+    expect(find.textContaining('Translated from Bangla publications by BRRI, BARI, BWMRI and DAE.'), findsOneWidget);
+  });
+
+  testWidgets('in Bangla, guidance is the original quote with its Bangla source', (tester) async {
+    await open(tester, 'potato___late_blight', Crop.potato, language: Language.bn);
     expect(find.textContaining('ফাইটোপথোরা ইনফেস্টান্স'), findsOneWidget);
     expect(find.textContaining('কৃষি প্রযুক্তি হাতবই দশম সংস্করণ, পৃ. ২৯'), findsWidgets);
-    expect(
-      find.text('Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Phytophthora infestans. Cold'), findsNothing);
   });
 
   testWidgets('chemical advice comes with its dose, source and the cautions', (tester) async {
     await open(tester, 'potato___late_blight', Crop.potato);
-    expect(find.textContaining('সিকিউর (২ গ্রাম/লিটার)'), findsNothing);
+    expect(find.textContaining('Secure (2 g/litre)'), findsNothing);
     await tapVisible(tester, find.text('Chemical'));
-    expect(find.textContaining('সিকিউর (২ গ্রাম/লিটার)'), findsOneWidget);
+    expect(find.textContaining('Secure (2 g/litre)'), findsOneWidget);
     expect(find.text('Caution'), findsOneWidget);
-    expect(find.textContaining('মেটালেক্সিল গোত্রের ছত্রাকনাশক'), findsOneWidget);
+    expect(find.textContaining('resists metalaxyl-group fungicides'), findsOneWidget);
     expect(find.text('Source: not added yet'), findsNothing);
   });
 
   testWidgets('a disease with no disease-specific source is unverified everywhere but when to consult', (tester) async {
     await open(tester, 'tomato___leaf_mold', Crop.tomato);
     expect(find.textContaining('Source: '), findsOneWidget);
-    expect(find.textContaining('বিশেষজ্ঞের সুনির্দিষ্ট পরামর্শ ছাড়া'), findsOneWidget);
+    expect(find.textContaining('without specific advice from an expert'), findsOneWidget);
     expect(find.text('Not verified yet'), findsNWidgets(4));
-    // The one quoted sentence is Bangla on an English screen, so it is explained.
-    expect(find.textContaining('Guidance is shown in Bangla'), findsOneWidget);
+    // The one quoted sentence is a translation on an English screen, so it is said.
+    expect(find.textContaining('Translated from Bangla publications'), findsOneWidget);
     await tapVisible(tester, find.text('Chemical'));
     expect(find.text('Source: not added yet'), findsOneWidget);
   });

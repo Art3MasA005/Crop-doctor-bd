@@ -45,7 +45,15 @@ abstract final class DiseaseGuidanceCodec {
         title: source['title'] as String,
         edition: source['edition'] as String?,
         at: cite['at'] as String,
+        english: _englishCitation(source, cite),
       ),
+      translation: json['text_en'] as String?,
     );
+  }
+
+  static Citation? _englishCitation(Map<String, dynamic> source, Map<String, dynamic> cite) {
+    final (publisher, title, at) = (source['publisher_en'], source['title_en'], cite['at_en']);
+    if (publisher is! String || title is! String || at is! String) return null;
+    return Citation(publisher: publisher, title: title, edition: source['edition_en'] as String?, at: at);
   }
 }

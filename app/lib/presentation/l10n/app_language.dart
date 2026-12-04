@@ -18,6 +18,9 @@ extension L10nContext on BuildContext {
   AppLanguage get appLanguage => Localizations.localeOf(this).languageCode == 'bn' ? AppLanguage.bn : AppLanguage.en;
 
   String get localeName => Localizations.localeOf(this).languageCode;
+
+  /// The active language as the domain knows it, for picking content.
+  Language get language => Language.fromCode(localeName);
 }
 
 /// Dates on cards: "2 Dec" in English, "২ ডিসেম্বর" in Bangla (CLDR gives the

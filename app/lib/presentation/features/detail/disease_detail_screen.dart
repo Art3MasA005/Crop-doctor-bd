@@ -15,6 +15,7 @@ import '../../theme/app_layout.dart';
 import '../../theme/app_surfaces.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/ambient_background.dart';
+import '../../widgets/status_bar_scrim.dart';
 import '../../widgets/surface.dart';
 import '../result/widgets/certainty_pill.dart';
 import '../result/widgets/result_pill.dart';
@@ -51,6 +52,7 @@ class DiseaseDetailScreen extends ConsumerStatefulWidget {
   /// Body overlaps the hero by 34 with a 32 radius top.
   static const _overlap = 34.0;
   static const _gap = 14.0;
+  static const _bodyTop = DetailHero.height - _overlap;
 
   @override
   ConsumerState<DiseaseDetailScreen> createState() => _DiseaseDetailScreenState();
@@ -58,6 +60,13 @@ class DiseaseDetailScreen extends ConsumerStatefulWidget {
 
 class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
   var _treatment = TreatmentType.cultural;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   List<Widget> _content(BuildContext context) {
     final l10n = context.l10n;
@@ -66,8 +75,8 @@ class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
     // Loading or failed content reads as "nothing sourced": the placeholders
     // are already the honest answer, so there is no spinner.
     final guidance = ref.watch(diseaseGuidanceProvider(diagnosis.classId)).valueOrNull ?? DiseaseGuidance.none;
-    // Any quoted section puts Bangla on an English screen, so any one of them
-    // needs the note explaining why.
+    // Any quoted section on an English screen is a translation, so any one of
+    // them needs the note saying so.
     final hasGuidance = [
       guidance.symptoms,
       guidance.cause,
@@ -81,7 +90,7 @@ class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
       Semantics(header: true, child: Text(l10n.diseaseName(diagnosis.classId), style: AppType.diseaseXl(lang))),
       Text(l10n.crop(diagnosis.crop), style: AppType.cropSubtitle(lang)),
       CertaintyPill(certainty: widget.certainty, tone: PillTone.card),
-      if (hasGuidance && lang == AppLanguage.en) Text(l10n.guidanceInBangla, style: AppType.bodySoft(lang)),
+      if (hasGuidance && lang == AppLanguage.en) Text(l10n.guidanceTranslated, style: AppType.bodySoft(lang)),
       _section(l10n.detailSymptoms, [?guidance.symptoms]),
       _section(l10n.detailCause, [?guidance.cause]),
       TreatmentSection(type: _treatment, guidance: guidance, onChanged: (type) => setState(() => _treatment = type)),
@@ -132,6 +141,7 @@ class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
         const Positioned.fill(child: AmbientBackground()),
         EntranceStagger(
           child: SingleChildScrollView(
+            controller: _scroll,
             child: Stack(
               children: [
                 Positioned(
@@ -145,13 +155,14 @@ class _DiseaseDetailScreenState extends ConsumerState<DiseaseDetailScreen> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(top: DetailHero.height - DiseaseDetailScreen._overlap),
+                  padding: const EdgeInsets.only(top: DiseaseDetailScreen._bodyTop),
                   child: _body(context),
                 ),
               ],
             ),
           ),
         ),
+        StatusBarScrim(controller: _scroll, contentTop: DiseaseDetailScreen._bodyTop),
       ],
     ),
   );

@@ -36,7 +36,7 @@ users.
 | **Says when it is not sure** | Below 60% confidence it names no disease and asks for a better photo. A photo that is not a leaf, or a leaf of a crop it does not know, is turned away with its own message. |
 | **Shows certainty, not a raw percentage** | *Fairly sure*, *Likely* or *Not sure*, as a three-step band. A raw percentage appears only on an advanced Model info screen. |
 | **Shows where it looked** | A Grad-CAM overlay keeps the part of the leaf the model used bright and dims the rest, so a farmer or extension officer can see whether it looked at the lesion or the background. |
-| **Quotes its advice** | Symptoms, cause, treatment (with and without chemicals) and prevention, quoted in Bangla with the publication and page. Where no government source was found, the app says *Not verified yet* rather than filling the gap. |
+| **Quotes its advice** | Symptoms, cause, treatment (with and without chemicals) and prevention, quoted with the publication and page: in Bangla as published, or in English as a marked translation that keeps every dose and product name as printed (a test checks every number). Where no government source was found, the app says *Not verified yet* rather than filling the gap. |
 | **Is honest about accuracy** | A *How reliable is this?* screen shows field and lab accuracy, accuracy per crop, and a list of what the app cannot do. |
 | **Keeps a history** | Every scan is saved on the phone (SQLite) and can be reopened or filtered by crop. Full Bangla and English interface. |
 
@@ -256,7 +256,7 @@ app/                     Flutter Android app (Riverpod, layered)
     lib/presentation/    features: camera · result · detail · history · reliability ·
                          settings · auth · profile · splash — plus theme and motion
     assets/models/       INT8 classifier + Grad-CAM model + labels
-    assets/content/      Bangla guidance, quoted with publication and page
+    assets/content/      guidance quoted in Bangla, with English translations
 docs/                    MODEL_CARD.md · ARCHITECTURE.md · screenshots/
 ```
 
@@ -282,7 +282,7 @@ false` on pre-Turing cards.
 ```bash
 make test                    # 42 Python unit tests
 python tests/smoke_test.py   # full pipeline on synthetic data
-cd app && flutter test       # 227 widget, unit and golden tests
+cd app && flutter test       # 234 widget, unit and golden tests
 ```
 
 The Python tests prioritise the two failures that would invalidate every
@@ -317,9 +317,10 @@ BRRI.
 - [x] Grad-CAM explainability
 - [x] TFLite float32/float16/int8 + benchmark
 - [x] Flutter app — camera + gallery, isolate inference, abstention UI
-- [x] Bangla guidance quoted from BRRI, BARI, BWMRI and DAE (treatment sourced for 10 of 14 diseases)
+- [x] Guidance quoted from BRRI, BARI, BWMRI and DAE, with English translations (treatment sourced for 10 of 14 diseases)
 - [x] History, on-device Grad-CAM, settings, *How reliable is this?* screen
 - [ ] Sourced treatment for the remaining 4 diseases (tomato bacterial spot, leaf mold, septoria; corn gray leaf spot)
+- [ ] Agronomist review of the English translations
 - [ ] Test on physical phones and replace the desktop latency figures
 - [ ] Signed release APK on GitHub Releases
 - [ ] v1.1: eggplant, with self-collected field validation set

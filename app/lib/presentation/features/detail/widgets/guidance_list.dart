@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../domain/entities/disease_guidance.dart';
+import '../../../l10n/app_language.dart';
 import '../../../theme/app_typography.dart';
 import 'source_line.dart';
 
@@ -8,8 +9,8 @@ import 'source_line.dart';
 ///
 /// When every item comes from the same page the source is printed once at
 /// the end; otherwise under each item, so no sentence is ever separated from
-/// where it came from. The text is always Bangla (it is quoted, not
-/// translated), so it uses the Bangla type in either app language.
+/// where it came from. In English the translation is shown when there is
+/// one; otherwise the Bangla quote, in the Bangla type.
 class GuidanceList extends StatelessWidget {
   const GuidanceList(this.items, {super.key});
 
@@ -19,10 +20,12 @@ class GuidanceList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final language = context.language;
     final shared = items.map((g) => SourceLine.label(g.citation)).toSet().length == 1;
-    final style = AppType.body(AppLanguage.bn);
+    Text body(Guidance g) =>
+        Text(g.textIn(language), style: AppType.body(g.isTranslatedIn(language) ? AppLanguage.en : AppLanguage.bn));
     final children = <Widget>[
-      for (final item in items) ...[Text(item.text, style: style), if (!shared) SourceLine(item.citation)],
+      for (final item in items) ...[body(item), if (!shared) SourceLine(item.citation)],
       if (shared) SourceLine(items.first.citation),
     ];
     return Column(

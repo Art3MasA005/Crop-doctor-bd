@@ -192,9 +192,9 @@
   "@chemicalCaution": {
     "description": "Heading over the warnings a source attaches to chemical use."
   },
-  "guidanceInBangla": "Guidance is shown in Bangla, quoted word for word from BRRI, BARI, BWMRI and DAE publications.",
-  "@guidanceInBangla": {
-    "description": "English mode only: why the disease guidance below is not translated. Doses are never re-worded."
+  "guidanceTranslated": "Translated from Bangla publications by BRRI, BARI, BWMRI and DAE. Numbers, doses and product names are kept as printed; switch to বাংলা to read the original.",
+  "@guidanceTranslated": {
+    "description": "English mode only: the disease guidance below is a translation of the Bangla quotes; doses and product names are never re-worded."
   },
   "detailPrevention": "Prevention",
   "detailWhenToConsult": "When to consult",
